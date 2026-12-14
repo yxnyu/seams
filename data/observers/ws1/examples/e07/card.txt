@@ -1,0 +1,19 @@
+INTERFACE CARD  CPX-5CF553  M|U
+interface     : 2025 A^2 buried, 59 residues
+
+QUERY SITE    : ALA M784 -> K
+role          : SUPPORT   [core|rim|support|interior|surface]
+burial        : 8% exposed unbound -> 1% in complex
+contribution  : 10 A^2 of 2025 A^2 interface (0.5%)
+contacts      : 10 residues in contact (heavy atoms < 5 A) -- 1 across the interface, 9 same side
+substitution  : A->K  dVolume +80 A^3, dHydrophobicity -5.7, dCharge +1.0
+
+CONTACTS (nearest first, * = across the interface)
+    HIS M788   hydrogen_bond  3.0 A   15 atom-contacts
+    ALA M787   hydrogen_bond  3.0 A   12 atom-contacts
+    GLY M780   hydrogen_bond  3.0 A    5 atom-contacts
+    THR M782   hydrogen_bond  3.0 A    8 atom-contacts
+    LYS M786   hydrogen_bond  3.0 A    8 atom-contacts
+  * SER U2229  van_der_Waals  3.5 A    5 atom-contacts
+    PHE M1099  hydrophobic    3.5 A    9 atom-contacts
+    GLU M781   van_der_Waals  3.5 A   12 atom-contacts
