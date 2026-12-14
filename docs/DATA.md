@@ -1,6 +1,12 @@
 # Data
 
-## Shipped in this repository
+## Data in the current checkout
+
+The [CSV](../cases/SEAMS_200_cases.csv) and [Excel workbook](../cases/SEAMS_200_cases.xlsx) contain the same 200 antibody–antigen cases. The group column is `AB/AG` for every row, following the study's `Hold_out_type` prefix rule. Each row pairs SEAMS L20 and third-party FoldX predictions for the same case. Use `S_id` for the study ID and `panel_E_variant_id` for the corresponding collaborator ID. The FoldX score is negated for comparison with the experimental value. Both absolute errors use the same experimental value. Column `foldx_source_ddG_pred_kcal_mol` retains the original FoldX score.
+
+The inventory below describes the original study archive. The current checkout omits the full datasets, example structures and run outputs. The historical results refer to the full study.
+
+## Original study archive
 
 | Path | Content | Labels inside? |
 |---|---|---|
