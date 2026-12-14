@@ -1,0 +1,22 @@
+INTERFACE CARD  CPX-0AF249  M|U
+interface     : 2107 A^2 buried, 57 residues
+
+QUERY SITE    : PHE M2092 -> Y
+role          : SUPPORT   [core|rim|support|interior|surface]
+burial        : 9% exposed unbound -> 8% in complex
+contribution  : 2 A^2 of 2107 A^2 interface (0.1%)
+contacts      : 10 residues in contact (heavy atoms < 5 A) -- 0 across the interface, 10 same side
+substitution  : F->Y  dVolume +4 A^3, dHydrophobicity -4.1, dCharge +0.0
+
+CONTACTS (nearest first, * = across the interface)
+    ARG M2049  hydrogen_bond  3.5 A    4 atom-contacts
+    GLY M1924  van_der_Waals  3.5 A   19 atom-contacts
+    PHE M2094  van_der_Waals  3.5 A    7 atom-contacts
+    TRP M2038  hydrophobic    4.0 A   12 atom-contacts
+    PHE M2090  hydrophobic    4.0 A   26 atom-contacts
+    VAL M2095  hydrophobic    4.0 A    9 atom-contacts
+    TYR M1926  hydrophobic    4.0 A    8 atom-contacts
+    LEU M2084  hydrophobic    4.0 A    8 atom-contacts
+
+!! NO CROSS-INTERFACE CONTACT. This residue supports the binding
+   region rather than touching the partner.
