@@ -1,0 +1,18 @@
+INTERFACE CARD  CPX-277302  M|U
+interface     : 805 A^2 buried, 31 residues
+
+QUERY SITE    : ILE U1779 -> F
+role          : RIM   [core|rim|support|interior|surface]
+burial        : 36% exposed unbound -> 30% in complex
+contribution  : 11 A^2 of 805 A^2 interface (1.4%)
+contacts      : 7 residues in contact (heavy atoms < 5 A) -- 2 across the interface, 5 same side
+substitution  : I->F  dVolume +23 A^3, dHydrophobicity -1.7, dCharge +0.0
+
+CONTACTS (nearest first, * = across the interface)
+    MET U1777  hydrogen_bond  3.0 A   15 atom-contacts
+    GLY U1781  van_der_Waals  3.5 A    9 atom-contacts
+    ARG U1710  van_der_Waals  3.5 A    3 atom-contacts
+    PRO U1768  hydrophobic    3.5 A   10 atom-contacts
+    LYS U1769  van_der_Waals  4.5 A    2 atom-contacts
+  * TYR M1431  van_der_Waals  4.5 A    1 atom-contacts
+  * SER M1429  van_der_Waals  4.5 A    2 atom-contacts
