@@ -1,0 +1,55 @@
+panel,metric,group,n,sample_unit,paper_value,archive_value,unit,source_id,paper_location,basis
+5A,site annotations,control,534,calls,483,483,calls,D2,Results / Fig. 5,recomputed
+5A,site annotation share,control,534,calls,90.4,90.449438202,percent,D2,Results / Fig. 5,recomputed
+5A,mean external queries,control,117,variants,1.513,1.512820513,queries/variant,D1,Results / Fig. 5,recomputed
+5A,MAE,control,117,variants,0.840,0.839992023,kcal/mol,D1,Results / Fig. 5,recomputed
+5A,mean external queries,SEAMS,117,variants,0.766,0.766381766,queries/variant,D1,Results / Fig. 5,recomputed
+5A,MAE,SEAMS,117,variants,0.838,0.838152137,kcal/mol,D1,Results / Fig. 5,recomputed
+5A,query reduction,SEAMS vs control,117,variants,49.3,49.34086629,percent,D1,Results / Fig. 5,recomputed
+5A,batch latency,control,10,paired sessions,16.33,16.334536654,seconds,D3,Fig. 5 caption,recomputed
+5A,batch latency,SEAMS,10,paired sessions,10.02,10.020248266,seconds,D3,Fig. 5 caption,recomputed
+5A,latency ratio,control / SEAMS,10,paired sessions,1.63,1.630152889,ratio,D3,Results / Fig. 5,recomputed
+5A,cost per valid list of 10,control,10,valid lists,0.101,0.1007788,USD/list,D4,Table 1,source table
+5A,cost per valid list of 10,SEAMS,12,valid lists,0.076,0.075902467,USD/list,D4,Table 1,source table
+5B,list Spearman rho,control / ERBIN / CRIPT,3,lists,0.399,0.398890452,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,control / DAP-1,3,lists,0.112,0.112173777,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,control / UHMK1,3,lists,0.417,0.416729176,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,control / PSD95 / CRIPT,3,lists,0.265,0.264580403,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,control / GluN2A,3,lists,0.143,0.142678544,correlation,D5,Results / Fig. 5,recomputed
+5B,mean list Spearman rho,control,5,pools,0.267,0.26701047,correlation,D5,Results / Fig. 5,recomputed
+5B,mean top-pick gap,control,5,pools,0.83,0.826365678,kcal/mol,D5,Results / Fig. 5,recomputed
+5B,tool calls,control,15,sessions,32,32,calls,D6,Table 1,recomputed
+5B,cost per valid list of 80,control,13,valid lists,0.157,0.156696385,USD/list,D6,Results / Fig. 5,recomputed
+5B,list Spearman rho,SEAMS / ERBIN / CRIPT,3,lists,0.398,0.397890295,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,SEAMS / DAP-1,3,lists,0.235,0.235294577,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,SEAMS / UHMK1,3,lists,0.479,0.479184248,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,SEAMS / PSD95 / CRIPT,3,lists,0.286,0.286466635,correlation,D5,Results / Fig. 5,recomputed
+5B,list Spearman rho,SEAMS / GluN2A,3,lists,0.369,0.368854509,correlation,D5,Results / Fig. 5,recomputed
+5B,mean list Spearman rho,SEAMS,5,pools,0.354,0.353538053,correlation,D5,Results / Fig. 5,recomputed
+5B,mean top-pick gap,SEAMS,5,pools,0.66,0.658783304,kcal/mol,D5,Results / Fig. 5,recomputed
+5B,tool calls,SEAMS,15,sessions,0,0,calls,D6,Table 1,recomputed
+5B,cost per valid list of 80,SEAMS,14,valid lists,0.569,0.569325643,USD/list,D6,Results / Fig. 5,recomputed
+5C,native contact recovery,control / SPOP-BRD3,5,selections,66.95,66.946107784,percent,D7,Results / Fig. 5,recomputed
+5C,native contact recovery,SEAMS / SPOP-BRD3,5,selections,86.59,86.586826347,percent,D7,Results / Fig. 5,recomputed
+5C,recovery difference,SEAMS minus control / SPOP-BRD3,5,pairs,19.64,19.640718563,percentage points,D7,Results / Fig. 5,recomputed
+5C,native contact recovery,control / RNase A-VHH,5,selections,65.87,65.865384615,percent,D7,Results / Fig. 5,recomputed
+5C,native contact recovery,SEAMS / RNase A-VHH,5,selections,87.02,87.019230769,percent,D7,Results / Fig. 5,recomputed
+5C,recovery difference,SEAMS minus control / RNase A-VHH,5,pairs,21.15,21.153846154,percentage points,D7,Results / Fig. 5,recomputed
+5D,decision latency,control / DNA,1,session,18.93,18.930219,seconds,D8,Results / Fig. 5,source table
+5D,decision latency,SEAMS / DNA,1,session,7.66,7.662903,seconds,D8,Results / Fig. 5,source table
+5D,latency ratio,control / SEAMS / DNA,1,pair,2.47,2.470371738,ratio,D8,Results / Fig. 5,recomputed
+5D,decision latency,control / RNA,1,session,33.58,33.576914,seconds,D8,Results / Fig. 5,source table
+5D,decision latency,SEAMS / RNA,1,session,11.80,11.795443,seconds,D8,Results / Fig. 5,source table
+5D,latency ratio,control / SEAMS / RNA,1,pair,2.85,2.846600505,ratio,D8,Results / Fig. 5,recomputed
+5E,occupancy,control / pair 1,1,trajectory,75.10,75.1,percent,D9,Results / Fig. 5,recomputed
+5E,occupancy,control / pair 2,1,trajectory,88.95,88.95,percent,D9,Results / Fig. 5,recomputed
+5E,occupancy,control / pair 3,1,trajectory,68.35,68.35,percent,D9,Results / Fig. 5,recomputed
+5E,mean occupancy,control,3,trajectories,77.47,77.466666667,percent,D9,Results / Fig. 5,recomputed
+5E,occupancy,SEAMS / pair 1,1,trajectory,96.05,96.05,percent,D9,Results / Fig. 5,recomputed
+5E,occupancy,SEAMS / pair 2,1,trajectory,82.25,82.25,percent,D9,Results / Fig. 5,recomputed
+5E,occupancy,SEAMS / pair 3,1,trajectory,87.10,87.1,percent,D9,Results / Fig. 5,recomputed
+5E,mean occupancy,SEAMS,3,trajectories,88.47,88.466666667,percent,D9,Results / Fig. 5,recomputed
+5F,distinct bins at 20 ns,adaptive control,1,trajectory,17,17,bins,D10,Table 1,source table
+5F,distinct bins at 20 ns,adaptive SEAMS,1,trajectory,18,18,bins,D10,Table 1,source table
+5F,distinct bins at 20 ns,continuous control,1,trajectory,18,18,bins,D10,Table 1,source table
+5F,distinct bins at 20 ns,continuous SEAMS,1,trajectory,16,16,bins,D10,Table 1,source table

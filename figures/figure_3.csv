@@ -1,0 +1,21 @@
+panel,metric,group,n,sample_unit,paper_value,archive_value,unit,source_id,paper_location,basis
+3B,calls,both arms,34,cycles,678,678,calls,B2+B3,Results / Fig. 3,recomputed
+3B,lower absolute error,SEAMS,34,cycles,24,24,cycles,B1,Results / Fig. 3,recomputed
+3B,total MAE,control,34,cycles,1.331,1.331307148,kcal/mol,B1,Results / Fig. 3,recomputed
+3B,total MAE,SEAMS,34,cycles,1.147,1.147021562,kcal/mol,B1,Results / Fig. 3,recomputed
+3C,lower MAE,SEAMS,9,clusters,8,8,clusters,B1,Results / Fig. 3,recomputed
+3D,total MAE,control / contact,11,cycles,1.71,1.707579722,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,control / separated,23,cycles,1.15,1.151350699,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,SEAMS / contact,11,cycles,1.47,1.474216687,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,SEAMS / separated,23,cycles,0.99,0.990536937,kcal/mol,B1,Results / Fig. 3,recomputed
+3E,Spearman rho,control,34,cycles,0.336,0.335529102,correlation,B1+B2+B3,Results / Fig. 3,recomputed
+3E,Pearson r,control,34,cycles,0.333,0.332645219,correlation,B1,Results / Fig. 3,recomputed
+3E,Spearman rho,SEAMS,34,cycles,0.605,0.604909184,correlation,B1+B2+B3,Results / Fig. 3,recomputed
+3E,Pearson r,SEAMS,34,cycles,0.661,0.661270177,correlation,B1,Results / Fig. 3,recomputed
+3F,correctly ordered pairs,control,77,pairs,37,37,pairs,B4,Results / Fig. 3,source table
+3F,correctly ordered pairs,SEAMS,77,pairs,52,52,pairs,B4,Results / Fig. 3,source table
+3,coupling MAE,control / derived,34,cycles,0.725,0.725362593,kcal/mol,B1,Results / Fig. 3,recomputed
+3,coupling MAE,control / direct,34,cycles,0.670,0.670223335,kcal/mol,B1,Results / Fig. 3,recomputed
+3,coupling MAE,SEAMS / derived,34,cycles,0.761,0.761483016,kcal/mol,B1,Results / Fig. 3,recomputed
+3,coupling MAE,SEAMS / direct,34,cycles,0.694,0.693718125,kcal/mol,B1,Results / Fig. 3,recomputed
+3,coupling MAE,zero baseline,34,cycles,0.579,0.578567902,kcal/mol,B1,Results / Fig. 3,recomputed

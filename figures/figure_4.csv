@@ -1,0 +1,29 @@
+panel,metric,group,n,sample_unit,paper_value,archive_value,unit,source_id,paper_location,basis
+4B,MAE,minimal,2150,records,0.853,0.852648278,log10 units,C1,Results / Fig. 4,source table
+4B,within twofold,minimal,2150,records,22.4,22.418604651,percent,C1,Results / Fig. 4,source table
+4B,MAE,SEAMS,2150,records,0.792,0.792182011,log10 units,C1,Results / Fig. 4,source table
+4B,within twofold,SEAMS,2150,records,29.7,29.674418605,percent,C1,Results / Fig. 4,source table
+4C,class recall,minimal / below 0.5x,1267,records,92.3,92.344119968,percent,C2,Results / Fig. 4,recomputed
+4C,class recall,SEAMS / below 0.5x,1267,records,75.7,75.690607735,percent,C2,Results / Fig. 4,recomputed
+4C,class recall,minimal / 0.5x to 2x,666,records,14.1,14.114114114,percent,C2,Results / Fig. 4,recomputed
+4C,MAE,minimal / 0.5x to 2x,666,records,0.80,0.798135649,log10 units,C2,Results / Fig. 4,source table
+4C,class recall,SEAMS / 0.5x to 2x,666,records,41.9,41.891891892,percent,C2,Results / Fig. 4,recomputed
+4C,MAE,SEAMS / 0.5x to 2x,666,records,0.50,0.504800559,log10 units,C2,Results / Fig. 4,source table
+4C,class recall,minimal / above 2x,217,records,0.9,0.921658986,percent,C2,Results / Fig. 4,recomputed
+4C,MAE,minimal / above 2x,217,records,1.42,1.416742601,log10 units,C2,Results / Fig. 4,source table
+4C,class recall,SEAMS / above 2x,217,records,0.9,0.921658986,percent,C2,Results / Fig. 4,recomputed
+4C,MAE,SEAMS / above 2x,217,records,1.26,1.261028315,log10 units,C2,Results / Fig. 4,source table
+4D,MAE,minimal,2144,records,0.853,0.853130085,log10 units,C3,Results / Fig. 4,source table
+4D,MAE,context,2144,records,0.831,0.831160837,log10 units,C3,Results / Fig. 4,source table
+4D,MAE,SEAMS,2144,records,0.792,0.792294042,log10 units,C3,Results / Fig. 4,source table
+4D,MAE,minimal,391,enzymes,0.830,0.82995181,log10 units,C3,Results / Fig. 4,source table
+4D,MAE,context,391,enzymes,0.779,0.778703821,log10 units,C3,Results / Fig. 4,source table
+4D,MAE,SEAMS,391,enzymes,0.723,0.723015475,log10 units,C3,Results / Fig. 4,source table
+4E,correct,minimal,854,pairs,311,311,pairs,C4,Results / Fig. 4,source table
+4E,predicted tie,minimal,854,pairs,264,264,pairs,C4,Results / Fig. 4,source table
+4E,reversed,minimal,854,pairs,279,279,pairs,C4,Results / Fig. 4,source table
+4E,correct percent,minimal,854,pairs,36.4,36.416862,percent,C4,Results / Fig. 4,source table
+4E,correct,SEAMS,854,pairs,350,350,pairs,C4,Results / Fig. 4,source table
+4E,predicted tie,SEAMS,854,pairs,228,228,pairs,C4,Results / Fig. 4,source table
+4E,reversed,SEAMS,854,pairs,276,276,pairs,C4,Results / Fig. 4,source table
+4E,correct percent,SEAMS,854,pairs,41.0,40.983607,percent,C4,Results / Fig. 4,source table
