@@ -1,0 +1,123 @@
+arms loaded from data/predictions | N = 3945 | coverage: Flex 2751, FoldX 2879, StaB 909 | Flex&FoldX 2751 | all three 900
+reference, all 3,945: L20 Spearman 0.535 | L10 Spearman 0.529 | L5 Spearman 0.514 | B Spearman 0.506 | O Spearman 0.455
+
+====================================================================================================
+PRIMARY: the variants all three baselines cover | n=900 variants, 30 clusters, 73 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  Flex ddG  | 0.399 [0.333, 0.459]    | 0.122 [0.094, 0.459]
+  FoldX     | 0.473 [0.400, 0.527]    | 0.387 [0.318, 0.462]
+  StaB-ddG  | 0.455 [0.384, 0.521]    | 0.441 [0.381, 0.503]
+  L20       | 0.475 [0.417, 0.532]    | 0.407 [0.353, 0.478]
+  L10       | 0.464 [0.396, 0.520]    | 0.416 [0.361, 0.488]
+  B         | 0.424 [0.371, 0.467]    | 0.374 [0.326, 0.433]
+  O         | 0.335 [0.276, 0.384]    | 0.303 [0.252, 0.361]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - Flex ddG  dSpearman +0.077 [+0.025, +0.136]*   dPearson +0.284 [-0.024, +0.317] 
+   L20  - FoldX     dSpearman +0.003 [-0.046, +0.062]    dPearson +0.020 [-0.034, +0.092] 
+   L20  - StaB-ddG  dSpearman +0.021 [-0.054, +0.092]    dPearson -0.035 [-0.110, +0.044] 
+   L10  - Flex ddG  dSpearman +0.065 [+0.013, +0.116]*   dPearson +0.294 [-0.018, +0.331] 
+   L10  - FoldX     dSpearman -0.009 [-0.059, +0.042]    dPearson +0.029 [-0.032, +0.107] 
+   L10  - StaB-ddG  dSpearman +0.009 [-0.075, +0.082]    dPearson -0.025 [-0.109, +0.052] 
+   B    - Flex ddG  dSpearman +0.025 [-0.032, +0.084]    dPearson +0.252 [-0.059, +0.280] 
+   B    - FoldX     dSpearman -0.049 [-0.091, +0.002]    dPearson -0.013 [-0.070, +0.063] 
+   B    - StaB-ddG  dSpearman -0.031 [-0.100, +0.039]    dPearson -0.067 [-0.134, -0.000]*
+   O    - Flex ddG  dSpearman -0.063 [-0.139, +0.006]    dPearson +0.180 [-0.158, +0.215] 
+   O    - FoldX     dSpearman -0.137 [-0.201, -0.074]*   dPearson -0.084 [-0.157, -0.003]*
+   O    - StaB-ddG  dSpearman -0.119 [-0.195, -0.045]*   dPearson -0.139 [-0.208, -0.072]*
+
+====================================================================================================
+SECONDARY 1: Flex ddG & FoldX cover | n=2751 variants, 94 clusters, 175 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  Flex ddG  | 0.395 [0.350, 0.447]    | 0.218 [0.140, 0.500]
+  FoldX     | 0.431 [0.385, 0.477]    | 0.399 [0.352, 0.442]
+  L20       | 0.495 [0.453, 0.536]    | 0.508 [0.447, 0.555]
+  L10       | 0.494 [0.454, 0.529]    | 0.505 [0.449, 0.546]
+  L5        | 0.483 [0.434, 0.527]    | 0.488 [0.421, 0.538]
+  B         | 0.481 [0.439, 0.519]    | 0.507 [0.435, 0.555]
+  O         | 0.411 [0.356, 0.456]    | 0.432 [0.355, 0.486]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - Flex ddG  dSpearman +0.100 [+0.055, +0.131]*   dPearson +0.290 [+0.016, +0.350]*
+   L20  - FoldX     dSpearman +0.063 [+0.019, +0.103]*   dPearson +0.109 [+0.051, +0.151]*
+   L10  - Flex ddG  dSpearman +0.099 [+0.053, +0.133]*   dPearson +0.287 [+0.012, +0.346]*
+   L10  - FoldX     dSpearman +0.063 [+0.013, +0.110]*   dPearson +0.106 [+0.051, +0.143]*
+   L5   - Flex ddG  dSpearman +0.088 [+0.036, +0.133]*   dPearson +0.270 [-0.004, +0.330] 
+   L5   - FoldX     dSpearman +0.052 [+0.001, +0.097]*   dPearson +0.090 [+0.026, +0.136]*
+   B    - Flex ddG  dSpearman +0.086 [+0.030, +0.131]*   dPearson +0.289 [+0.006, +0.348]*
+   B    - FoldX     dSpearman +0.050 [+0.001, +0.090]*   dPearson +0.109 [+0.043, +0.150]*
+   O    - Flex ddG  dSpearman +0.016 [-0.046, +0.063]    dPearson +0.214 [-0.078, +0.281] 
+   O    - FoldX     dSpearman -0.021 [-0.079, +0.032]    dPearson +0.033 [-0.043, +0.087] 
+
+====================================================================================================
+SECONDARY 2: FoldX covers | n=2879 variants, 95 clusters, 180 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  FoldX     | 0.428 [0.386, 0.471]    | 0.398 [0.362, 0.440]
+  L20       | 0.495 [0.456, 0.534]    | 0.517 [0.460, 0.562]
+  B         | 0.482 [0.442, 0.521]    | 0.536 [0.458, 0.598]
+  O         | 0.412 [0.360, 0.458]    | 0.457 [0.378, 0.527]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - FoldX     dSpearman +0.067 [+0.025, +0.107]*   dPearson +0.119 [+0.063, +0.161]*
+   B    - FoldX     dSpearman +0.054 [+0.009, +0.094]*   dPearson +0.138 [+0.060, +0.198]*
+   O    - FoldX     dSpearman -0.016 [-0.074, +0.035]    dPearson +0.059 [-0.027, +0.128] 
+
+====================================================================================================
+SECONDARY 3: StaB-ddG covers | n=909 variants, 30 clusters, 74 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  StaB-ddG  | 0.455 [0.384, 0.521]    | 0.443 [0.384, 0.506]
+  L20       | 0.476 [0.417, 0.533]    | 0.408 [0.355, 0.480]
+  B         | 0.424 [0.372, 0.467]    | 0.375 [0.327, 0.434]
+  O         | 0.334 [0.274, 0.382]    | 0.303 [0.253, 0.360]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - StaB-ddG  dSpearman +0.021 [-0.054, +0.091]    dPearson -0.035 [-0.109, +0.043] 
+   B    - StaB-ddG  dSpearman -0.031 [-0.101, +0.038]    dPearson -0.067 [-0.134, -0.004]*
+   O    - StaB-ddG  dSpearman -0.121 [-0.198, -0.047]*   dPearson -0.140 [-0.209, -0.075]*
+
+====================================================================================================
+SECONDARY 4: antibody-antigen, Flex & FoldX cover | n=381 variants, 15 clusters, 33 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  Flex ddG  | 0.411 [0.247, 0.605]    | 0.423 [0.268, 0.598]
+  FoldX     | 0.315 [0.207, 0.426]    | 0.258 [0.180, 0.392]
+  L20       | 0.537 [0.417, 0.606]    | 0.500 [0.417, 0.565]
+  B         | 0.492 [0.362, 0.562]    | 0.435 [0.341, 0.506]
+  O         | 0.445 [0.268, 0.530]    | 0.392 [0.271, 0.471]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - Flex ddG  dSpearman +0.126 [-0.033, +0.219]    dPearson +0.077 [-0.106, +0.208] 
+   L20  - FoldX     dSpearman +0.222 [+0.119, +0.293]*   dPearson +0.242 [+0.103, +0.298]*
+   B    - Flex ddG  dSpearman +0.081 [-0.105, +0.204]    dPearson +0.012 [-0.137, +0.133] 
+   B    - FoldX     dSpearman +0.177 [+0.026, +0.263]*   dPearson +0.177 [+0.031, +0.253]*
+   O    - Flex ddG  dSpearman +0.035 [-0.167, +0.151]    dPearson -0.031 [-0.213, +0.111] 
+   O    - FoldX     dSpearman +0.131 [-0.059, +0.232]    dPearson +0.134 [-0.077, +0.229] 
+
+====================================================================================================
+SECONDARY 5: antibody-antigen, FoldX covers | n=423 variants, 15 clusters, 35 complexes 
+  method    | Spearman [95% CI]        | Pearson [95% CI]
+  FoldX     | 0.303 [0.217, 0.405]    | 0.297 [0.198, 0.470]
+  L20       | 0.536 [0.429, 0.601]    | 0.528 [0.443, 0.619]
+  B         | 0.498 [0.384, 0.566]    | 0.463 [0.368, 0.556]
+  O         | 0.440 [0.289, 0.525]    | 0.420 [0.303, 0.518]
+  paired differences (arm - baseline), * = interval excludes 0:
+   L20  - FoldX     dSpearman +0.233 [+0.133, +0.307]*   dPearson +0.230 [+0.101, +0.289]*
+   B    - FoldX     dSpearman +0.195 [+0.054, +0.284]*   dPearson +0.166 [+0.020, +0.241]*
+   O    - FoldX     dSpearman +0.137 [-0.034, +0.240]    dPearson +0.122 [-0.062, +0.219] 
+
+====================================================================================================
+SECONDARY 6: mean within-complex Spearman, complexes with >= 10 variants inside the Flex & FoldX set | 69 complexes, 2263 variants, 46 clusters
+  Flex ddG  mean within-complex Spearman 0.406 [0.348, 0.470]
+  FoldX     mean within-complex Spearman 0.446 [0.405, 0.490]
+  L20       mean within-complex Spearman 0.498 [0.451, 0.549]
+  B         mean within-complex Spearman 0.427 [0.378, 0.480]
+  O         mean within-complex Spearman 0.356 [0.305, 0.410]
+   L20  - Flex ddG  +0.092 [+0.036, +0.149]*
+   L20  - FoldX     +0.051 [+0.015, +0.089]*
+   B    - Flex ddG  +0.022 [-0.030, +0.075] 
+   B    - FoldX     -0.019 [-0.057, +0.022] 
+   O    - Flex ddG  -0.049 [-0.119, +0.019] 
+   O    - FoldX     -0.090 [-0.138, -0.042]*
+
+====================================================================================================
+Covered vs not covered by Flex & FoldX (our arms, Spearman):
+   L20  covered (n=2751) 0.495 | not covered (n=1194) 0.394 | all 0.535
+   L10  covered (n=2751) 0.494 | not covered (n=1194) 0.339 | all 0.529
+   L5   covered (n=2751) 0.483 | not covered (n=1194) 0.304 | all 0.514
+   B    covered (n=2751) 0.481 | not covered (n=1194) 0.279 | all 0.506
+   O    covered (n=2751) 0.411 | not covered (n=1194) 0.229 | all 0.455
+   class mix: covered AB/AG 381 of 2751 (13.8 %) | not covered AB/AG 170 of 1194 (14.2 %)
