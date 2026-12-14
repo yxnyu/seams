@@ -1,0 +1,19 @@
+INTERFACE CARD  CPX-49BD7D  M|U
+interface     : 1689 A^2 buried, 58 residues
+
+QUERY SITE    : PHE M704 -> R
+role          : CORE   [core|rim|support|interior|surface]
+burial        : 48% exposed unbound -> 9% in complex
+contribution  : 93 A^2 of 1689 A^2 interface (5.5%)
+contacts      : 10 residues in contact (heavy atoms < 5 A) -- 4 across the interface, 6 same side
+substitution  : F->R  dVolume -16 A^3, dHydrophobicity -7.3, dCharge +1.0
+
+CONTACTS (nearest first, * = across the interface)
+    TYR M679   hydrogen_bond  2.5 A   13 atom-contacts
+  * TYR U2305  hydrophobic    3.5 A   10 atom-contacts
+  * ASN U2286  van_der_Waals  3.5 A    8 atom-contacts
+    GLY M593   van_der_Waals  4.0 A    6 atom-contacts
+    GLN M594   van_der_Waals  4.0 A    6 atom-contacts
+    TRP M597   hydrophobic    4.0 A   12 atom-contacts
+    SER M702   van_der_Waals  4.0 A    3 atom-contacts
+  * ALA U2241  hydrophobic    4.0 A   20 atom-contacts
