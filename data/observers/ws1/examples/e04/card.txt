@@ -1,0 +1,21 @@
+INTERFACE CARD  CPX-5A8F59  M|U
+interface     : 1359 A^2 buried, 41 residues
+
+QUERY SITE    : SER M312 -> P
+role          : CORE   [core|rim|support|interior|surface]
+burial        : 48% exposed unbound -> 4% in complex
+contribution  : 68 A^2 of 1359 A^2 interface (5.0%)
+contacts      : 8 residues in contact (heavy atoms < 5 A) -- 4 across the interface, 4 same side
+substitution  : S->P  dVolume +24 A^3, dHydrophobicity -0.8, dCharge +0.0
+
+CONTACTS (nearest first, * = across the interface)
+  * ASP U1605  hydrogen_bond  2.5 A    9 atom-contacts
+    ASN M314   hydrogen_bond  3.0 A   12 atom-contacts
+  * GLU U1607  hydrogen_bond  3.0 A   16 atom-contacts
+    LYS M324   van_der_Waals  3.5 A   16 atom-contacts
+    ASP M310   van_der_Waals  3.5 A    4 atom-contacts
+  * LYS U1674  van_der_Waals  4.5 A    3 atom-contacts
+  * LEU U1624  van_der_Waals  4.5 A    2 atom-contacts
+    ALA M323   van_der_Waals  4.5 A    1 atom-contacts
+
+!! proline substitution constrains the backbone and may distort the local fold
