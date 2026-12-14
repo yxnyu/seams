@@ -1,0 +1,11 @@
+# downloaded or derived locally (see docs/REPRODUCE.md)
+external/
+build/
+runs/
+results/reproduced/
+
+# python / editors
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

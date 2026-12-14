@@ -1,0 +1,3 @@
+-r requirements.txt
+# only for scripts/analysis/ridge_*.py (the agent-free information check)
+scikit-learn>=1.3
