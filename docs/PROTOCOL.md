@@ -94,11 +94,11 @@ Fixed before the first tester of each round started:
 
 The cards were frozen before the first tester of their arm started; the sha256 of the uncompressed card files are in `data/cards/SHA256SUMS_uncompressed`.
 
-**Comparison with Flex ddG, FoldX and StaB-ddG** (`scripts/baselines/compare_baselines.py`), rules written before any card-versus-baseline number was looked at:
+**Original external baseline comparison** (`scripts/baselines/compare_baselines.py`), rules written before any card-versus-baseline number was looked at:
 
 * Key = PDB-complex string + cleaned mutation code; single substitutions only.
 * Every method is scored against **our** label. The baseline files use the opposite sign (their ddG = −RT ln(K_D,mut/K_D,wt)); their predictions are used as −`ddG_pred`.
-* "Same points" (primary): the variants all three baseline files cover (900). Secondary: variants covered by Flex ddG and FoldX (2,751), FoldX alone (2,879), StaB-ddG alone (909), antibody–antigen within the Flex/FoldX set, and the mean within-complex Spearman for complexes with ≥ 10 variants.
+* The primary comparison used the 900 variants shared by the original baseline files. Secondary analyses included subsets with broader coverage, an antibody–antigen comparison and the mean within-complex Spearman correlation for complexes with at least 10 variants.
 * Metrics: Spearman (primary), Pearson. Cluster bootstrap, 2,000 resamples, seed 0, paired differences on the same resample. "Advantage" = the 95 % interval of the paired difference excludes 0.
 * Post hoc, and marked as such in the outputs: the Pearson recomputation without the single variant on which Flex ddG predicts 139 kcal/mol, the label-agreement diagnostics, and the audits of why the common set is small.
 

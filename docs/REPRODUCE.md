@@ -30,7 +30,7 @@ Without `make`, run the lines of the corresponding target in the `Makefile` by h
 | Structure and coverage of the baseline files | `scripts/baselines/inspect_baselines.py` | `inspect_baselines_output.txt` | RESULTS §3 |
 | Sign convention of the baseline files | `scripts/baselines/check_sign.py` | `check_sign_output.txt` | RESULTS §3 |
 | Why the common set is small | `scripts/baselines/overlap_audit.py`, `our_exclusions.py` | `overlap_audit_output.txt`, `our_exclusions_output.txt` | RESULTS §3 |
-| **Comparison with Flex ddG / FoldX / StaB-ddG** | `scripts/baselines/compare_baselines.py` | `compare_baselines_output.txt` | RESULTS §3 |
+| **Original external baseline comparison** | `scripts/baselines/compare_baselines.py` | `compare_baselines_output.txt` | RESULTS §3 |
 | Post hoc diagnostics (Flex outlier, label agreement) | `diagnose_baselines.py`, `pearson_without_outlier.py` | `diagnose_baselines_output.txt`, `pearson_without_outlier_output.txt` | RESULTS §3 |
 
 **Why the labels are regenerated and not shipped.** SKEMPI is a third-party database. `make_labels.py` applies the study's row filter to the SKEMPI table you download and checks the sha256 of the resulting label vector against `data/expected/labels.sha256`, so a pass proves they are the labels used in the study. The two audit scripts that print "largest complexes" lists were made deterministic (sorted iteration) after their first run, and their stored outputs were regenerated once; the numbers did not change, only the order of equal counts.

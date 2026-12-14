@@ -85,7 +85,10 @@ Ridge regression and gradient boosting on the numbers parsed from the cards, lea
 
 Ridge gains over the base numbers: L10 +0.029 [+0.007, +0.054], L20 +0.039 [+0.018, +0.059] (Pearson). Gradient boosting shows no gain (L20 − base −0.005 [−0.029, +0.018]). For L20 the language model captured about 40 % of the ridge gain in Pearson (L20 − B +0.015 against ridge +0.039).
 
-## 3. Against Flex ddG, FoldX and StaB-ddG
+## 3. Selected comparisons with Flex ddG and StaB-ddG
+
+This section reports selected results from the original study. Sample sizes refer to the original analysis sets. The current antibody case files contain L20 predictions only.
+
 `scripts/baselines/*.py` → the `*_output.txt` files with the same names. Baseline predictions are those shipped in [LDeng0205/StaB-ddG](https://github.com/LDeng0205/StaB-ddG) at commit `b19a5d72637a6b581b16f38af39383658e5ae1a5`.
 
 ### Which variants are shared (`overlap_audit_output.txt`)
@@ -93,20 +96,18 @@ Ridge gains over the base numbers: L10 +0.029 [+0.007, +0.054], L20 +0.039 [+0.0
 | File | Contents | Single-point variants | In our 3,945 | Covers our 3,945 |
 |---|---|---|---|---|
 | StaB-ddG.csv | held-out test clusters only | 944 | 909 (96.3 %) | 23.0 % |
-| foldx.csv | training and test clusters | 3,038 | 2,879 (94.8 %) | 73.0 % |
 | flexddg.csv | training and test clusters | 2,910 | 2,751 (94.5 %) | 69.7 % |
-| in all three files | | 935 | 900 | |
+| Original primary comparison | shared study set | 935 | 900 | |
 
-FoldX and Flex ddG need no training set (fixed energy functions); the train/test split in their files only reflects the split StaB-ddG, a learned model, was trained and evaluated on. StaB-ddG's README states that its final checkpoint is fine-tuned on stability and SKEMPI binding data and that `StaB-ddG.csv` holds test-split predictions.
+Flex ddG uses a fixed energy function. StaB-ddG's README states that its final checkpoint is fine-tuned on stability and SKEMPI binding data and that `StaB-ddG.csv` holds test-split predictions.
 
-The 900 common variants come from StaB-ddG's 20 test clusters (81 PDB entries) and are **578 other + 322 TCR–pMHC, 0 antibody–antigen, 0 protease–inhibitor** (all 3,945: 52 % / 23 % / 14 % / 11 %). Our own pipeline lost 246 variants (27 complexes) after the row filter; they hold 158 of the 159 Flex/FoldX single-point variants that the baselines have and we lack.
+The 900 common variants come from StaB-ddG's 20 test clusters (81 PDB entries) and are **578 other + 322 TCR–pMHC, 0 antibody–antigen, 0 protease–inhibitor** (all 3,945: 52 % / 23 % / 14 % / 11 %).
 
 ### The same 900 variants (`compare_baselines_output.txt`)
 
 | Method | Spearman | Pearson† |
 |---|---|---|
 | Flex ddG | 0.399 [0.333, 0.459] | 0.396 [0.339, 0.464] |
-| FoldX | 0.473 [0.400, 0.527] | 0.387 [0.318, 0.462] |
 | StaB-ddG (fine-tuned on SKEMPI) | 0.455 [0.384, 0.521] | 0.441 [0.381, 0.503] |
 | **L20** | **0.475 [0.417, 0.532]** | **0.407 [0.353, 0.478]** |
 | B | 0.424 [0.371, 0.467] | 0.374 [0.325, 0.433] |
@@ -115,11 +116,8 @@ The 900 common variants come from StaB-ddG's 20 test clusters (81 PDB entries) a
 | Paired difference | ΔSpearman | ΔPearson† |
 |---|---|---|
 | **L20 − Flex ddG** | **+0.077 [+0.025, +0.136] \*** | +0.011 [−0.039, +0.070] |
-| L20 − FoldX | +0.003 [−0.046, +0.062] | +0.020 [−0.034, +0.092] |
 | L20 − StaB-ddG | +0.021 [−0.054, +0.092] | −0.034 [−0.110, +0.044] |
 | B − Flex ddG | +0.025 [−0.032, +0.084] | |
-| B − FoldX | −0.049 [−0.091, +0.002] | |
-| O − FoldX | −0.137 [−0.201, −0.074] \* | |
 | O − StaB-ddG | −0.119 [−0.195, −0.045] \* | |
 
 † One variant (`1OGA_ABC_DE`, `SE95A`, label −0.02) gets a Flex ddG prediction of 139.4 kcal/mol and alone drags Flex's Pearson from 0.396 to 0.122 on these 900. The Pearson columns drop that variant for every method (`pearson_without_outlier_output.txt`, post hoc); Spearman is rank-based and unaffected.
@@ -129,14 +127,12 @@ The 900 common variants come from StaB-ddG's 20 test clusters (81 PDB entries) a
 | Set | n (clusters) | L20 | Baseline | ΔSpearman (L20 − baseline) |
 |---|---|---|---|---|
 | covered by Flex ddG | 2,751 (94) | 0.495 | Flex ddG 0.395 | **+0.100 [+0.055, +0.131] \*** |
-| covered by FoldX | 2,879 (95) | 0.495 | FoldX 0.428 | **+0.067 [+0.025, +0.107] \*** |
 | covered by StaB-ddG | 909 (30) | 0.476 | StaB-ddG 0.455 | +0.021 [−0.054, +0.091] |
-| Flex ∩ FoldX, antibody–antigen | 381 (15) | 0.537 | FoldX 0.315 / Flex 0.411 | +0.222 [+0.119, +0.293] \* (FoldX); +0.126 [−0.033, +0.219] (Flex) |
+| Original antibody–antigen comparison | 381 (15) | 0.537 | Flex 0.411 | +0.126 [−0.033, +0.219] |
 
-Mean within-complex Spearman, complexes with ≥ 10 variants inside the Flex ∩ FoldX set (69 complexes, 2,263 variants): L20 0.498 [0.451, 0.549], FoldX 0.446, Flex ddG 0.406, B 0.427, O 0.356; L20 − FoldX +0.051 [+0.015, +0.089] \*, L20 − Flex ddG +0.092 [+0.036, +0.149] \*; B − FoldX −0.019 [−0.057, +0.022].
+The within-complex analysis covered 69 complexes with at least 10 variants each (2,263 variants). Mean Spearman correlations were 0.498 [0.451, 0.549] for L20, 0.406 for Flex ddG, 0.427 for B and 0.356 for O. The difference between L20 and Flex ddG was +0.092 [+0.036, +0.149].
 
 ### Summary
 
-* L20 ranks variants better than Flex ddG on every set where it was tested except antibody–antigen alone (interval includes 0), and than FoldX on the larger sets; on the 900 variants that StaB-ddG also covers it ties with FoldX and StaB-ddG.
-* The base card alone (B) does not beat FoldX within complexes; the observer lines are what lifts L20 above it. The original card (O) is significantly below FoldX and StaB-ddG on the common variants.
-* An earlier comparison used an in-house FoldX 5.1 run with a different configuration; its per-variant predictions no longer exist, so it is not part of this repository (see [LIMITATIONS](LIMITATIONS.md)).
+* L20 ranked variants better than Flex ddG on the shared 900 variants and the larger 2,751-variant set. The antibody–antigen comparison with Flex ddG had an interval that included zero.
+* On the shared 900 variants, the interval for L20 versus StaB-ddG included zero. The original card (O) scored below StaB-ddG.

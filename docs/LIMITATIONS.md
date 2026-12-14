@@ -23,10 +23,10 @@
 
 **The baseline comparison**
 
-13. **The baselines were run by someone else, with their configuration** (FoldX: five `RepairPDB` steps and `BuildModel` with ten runs; Flex ddG: the Kortemme-lab scripts). The README of that repository calls the FoldX parameters crucial to accuracy but does not say how they were chosen. An earlier comparison with our own FoldX 5.1 run is not included because its per-variant predictions no longer exist.
+13. **External predictions.** The original study used third-party baseline predictions with settings chosen by their authors.
 14. **StaB-ddG is not zero-shot.** Its final checkpoint is fine-tuned on SKEMPI binding data; its file holds predictions on held-out test clusters. That the zero-shot L20 ties it on 909 variants is a statement about those variants only. (The file itself does not name the model; this comes from the repository's README.)
-15. **The common set is narrow.** The 900 variants covered by all three baseline files come from 20 test clusters: 64 % "other", 36 % TCR–pMHC, no antibody–antigen and no protease–inhibitor complexes. It has 30 sequence clusters, so differences below about 0.05 cannot be seen. For the other classes only the Flex ddG ∩ FoldX set (2,751 variants) is available, and for FoldX alone 2,879.
-16. **"Largest gap on antibody–antigen" is specific to FoldX.** Against Flex ddG the antibody–antigen gap is +0.126 [−0.033, +0.219], not resolved. FoldX per class was available for antibody–antigen and overall only, so "the largest across classes" was not tested.
+15. **The common set is narrow.** The 900 variants in the original shared comparison come from 20 test clusters: 64 % "other", 36 % TCR–pMHC, no antibody–antigen and no protease–inhibitor complexes. It has 30 sequence clusters, so differences below about 0.05 cannot be seen.
+16. **Antibody–antigen comparisons.** The reported difference between L20 and Flex ddG was +0.126 [−0.033, +0.219]. The interval includes zero.
 17. **Flex ddG has one extreme prediction** (139.4 kcal/mol on `1OGA_ABC_DE` `SE95A`, label −0.02). It distorts Pearson only; Pearson columns in the baseline comparison drop that variant for all methods (post hoc).
 
 **Cost and environment**
