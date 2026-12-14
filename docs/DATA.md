@@ -2,7 +2,7 @@
 
 ## Data in the current checkout
 
-The [CSV](../cases/SEAMS_200_cases.csv) and [Excel workbook](../cases/SEAMS_200_cases.xlsx) contain the same 200 antibody–antigen cases. The group column is `AB/AG` for every row, following the study's `Hold_out_type` prefix rule. Each row pairs SEAMS L20 and third-party FoldX predictions for the same case. Use `S_id` for the study ID and `panel_E_variant_id` for the corresponding collaborator ID. The FoldX score is negated for comparison with the experimental value. Both absolute errors use the same experimental value. Column `foldx_source_ddG_pred_kcal_mol` retains the original FoldX score.
+The [CSV](../cases/SEAMS_antibody_cases.csv) and [Excel workbook](../cases/SEAMS_antibody_cases.xlsx) contain all 551 antibody–antigen cases. The group column is `AB/AG` for every row, following the study's `Hold_out_type` prefix rule. This includes 539 singly classified cases and 12 with a second classification. All rows have experimental measurements and SEAMS L20 predictions. Third-party FoldX predictions are available for 423 rows. For the 128 unmatched rows, the raw score, adjusted score and FoldX error are blank. The manuscript reports 548 original FoldX scores, which are unavailable here. Use `S_id` for the study ID and `panel_E_variant_id` for the corresponding collaborator ID. The FoldX score is negated for comparison with the experimental value. Both absolute errors use the same experimental value. Column `foldx_source_ddG_pred_kcal_mol` retains the original FoldX score.
 
 The inventory below describes the original study archive. The current checkout omits the full datasets, example structures and run outputs. The historical results refer to the full study.
 
