@@ -1,9 +1,0 @@
-wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): none
-wt polar bonds to own chain: H-bond N(bb)-MET U1777 O 2.9A
-mutant PHE modelled on fixed wt structure (108 rotamers): 22 clash-free (max heavy-atom overlap <0.4A); best rotamer total overlap 0.1A
-best mutant rotamer: side chain beyond CB touches 0 partner heavy atoms (<4.5A) vs 0 for wt side chain
-backbone: phi -145 psi 144 (beta region); loop
-charged D/E/K/R groups <10A of wt side-chain centre: partner net +0 [LYS M1428(+1) 7.8A, GLU M1411(-1) 7.9A]; own chain net +2 (2 groups)
-heavy atoms <4.5A of wt side chain: partner 0 C/S + 0 N/O; own chain 5 C/S + 2 N/O (polar 29%)
-own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): none
-distance from interface centre: 0.81 of interface radius (0=centre, 1=edge; radius 10A) | site side-chain B-factor 36 vs interface median 24 (x1.5)

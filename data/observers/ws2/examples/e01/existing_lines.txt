@@ -1,9 +1,0 @@
-wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): ring stack with TYR U2305 5.5A [LOST]
-wt polar bonds to own chain: H-bond O(bb)-TYR M679 OH 2.6A
-mutant ARG modelled on fixed wt structure (1458 rotamers): 81 clash-free (max heavy-atom overlap <0.4A); best rotamer total overlap 0.0A
-best mutant rotamer: side chain beyond CB touches 19 partner heavy atoms (<4.5A) vs 12 for wt side chain; its N/O can H-bond (<=3.3A, *=partner): NH2..GLY U2239 O*, NE..GLY U2239 O*
-backbone: phi -60 psi 126 (beta region); loop
-charged D/E/K/R groups <10A of modelled mutant charged group: partner net +0 [none]; own chain net +0 (2 groups)
-heavy atoms <4.5A of wt side chain: partner 6 C/S + 6 N/O; own chain 2 C/S + 3 N/O (polar 53%)
-own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): TYR M679 (15), GLY M593 (4)
-distance from interface centre: 0.26 of interface radius (0=centre, 1=edge; radius 15A) | site side-chain B-factor 31 vs interface median 35 (x0.9)

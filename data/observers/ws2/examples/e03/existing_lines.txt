@@ -1,8 +1,0 @@
-atoms deleted by TYR->ALA: CG,CD1,CD2,CE1,CE2,CZ,OH; partner heavy atoms <4.5A of them: 11 (of 14 touching wt residue); 11 partner atoms lose ALL contact with the site (void at interface)
-wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): none
-wt polar bonds to own chain: H-bond O(bb)-SER U112 OG 3.2A; H-bond O(bb)-GLY U111 N 3.4A (+1 more)
-backbone: phi -47 psi 119 (beta region); loop
-charged D/E/K/R groups <10A of wt side-chain centre: partner net -3 [GLU M1875(-1) 5.1A, GLU M1557(-1) 5.5A, ARG M1564(+1) 5.8A, LYS M1565(+1) 6.4A]; own chain net +4 (4 groups)
-heavy atoms <4.5A of wt side chain: partner 4 C/S + 7 N/O; own chain 11 C/S + 6 N/O (polar 46%)
-own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): GLY U111 (6), LYS U84 (6), PHE U175 (5)
-distance from interface centre: 0.62 of interface radius (0=centre, 1=edge; radius 15A) | site side-chain B-factor 52 vs interface median 29 (x1.8)
