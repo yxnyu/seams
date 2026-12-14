@@ -1,0 +1,9 @@
+wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): none
+wt polar bonds to own chain: H-bond O(bb)-HIS M788 N 2.9A; H-bond O(bb)-ALA M787 N 3.1A (+3 more)
+mutant LYS modelled on fixed wt structure (2187 rotamers): 0 clash-free (max heavy-atom overlap <0.4A); best rotamer total overlap 1.1A; tightest CD..LEU M1095 CB 2.3A (own chain)
+best mutant rotamer: side chain beyond CB touches 6 partner heavy atoms (<4.5A) vs 0 for wt side chain; its N/O can H-bond (<=3.3A, *=partner): NZ..SER U2229 O*, NZ..GLU M781 OE2, NZ..GLY M780 O
+backbone: phi -75 psi -49 (alpha region); helix interior (own NH bonded to i-3/i-4)
+charged D/E/K/R groups <10A of modelled mutant charged group: partner net -1 [GLU U2381(-1) 9.7A]; own chain net +0 (2 groups)
+heavy atoms <4.5A of wt side chain: partner 0 C/S + 1 N/O; own chain 6 C/S + 2 N/O (polar 33%)
+own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): PHE M1099 (7), GLY M780 (4), LEU M1095 (1), GLU M781 (1)
+distance from interface centre: 0.63 of interface radius (0=centre, 1=edge; radius 15A) | site side-chain B-factor 49 vs interface median 47 (x1.0)
