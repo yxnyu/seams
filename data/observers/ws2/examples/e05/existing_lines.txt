@@ -1,0 +1,8 @@
+atoms deleted by ARG->ALA: CG,CD,NE,CZ,NH1,NH2; partner heavy atoms <4.5A of them: 17 (of 17 touching wt residue); 17 partner atoms lose ALL contact with the site (void at interface)
+wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): H-bond NH2(sc)-TRP M2579 O 2.6A [LOST]; H-bond NH1(sc)-TRP M2579 O 3.2A [LOST]; salt bridge NH2(sc)-GLU M2584 OE1 4.0A [LOST]
+wt polar bonds to own chain: H-bond N(bb)-ASN U948 O 2.4A; salt bridge NH1(sc)-GLU U1053 OE1 2.6A [LOST] (+1 more)
+backbone: phi -56 psi -34 (alpha region); helix end
+charged D/E/K/R groups <10A of wt charged group: partner net -5 [GLU M2584(-1) 4.4A, GLU M2581(-1) 6.3A, ASP M2552(-1) 7.9A, GLU M2582(-1) 8.3A]; own chain net -1 (1 groups)
+heavy atoms <4.5A of wt side chain: partner 11 C/S + 6 N/O; own chain 5 C/S + 3 N/O (polar 36%)
+own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): GLU U1053 (9), VAL U1058 (1)
+distance from interface centre: 0.98 of interface radius (0=centre, 1=edge; radius 19A) | site side-chain B-factor 41 vs interface median 40 (x1.0)
