@@ -2,13 +2,13 @@
 
 Can a frozen language model predict the effect of a point mutation on protein–protein binding, **without recalling the complex from memory**, if a program has first compiled the interface chemistry into a short text record?
 
-## L20 and FoldX on 200 antibody–antigen cases
+## All 551 antibody–antigen cases
 
-**[View the CSV](cases/SEAMS_200_cases.csv) · [Download the Excel workbook](cases/SEAMS_200_cases.xlsx)**
+**[View the CSV](cases/SEAMS_antibody_cases.csv) · [Download the Excel workbook](cases/SEAMS_antibody_cases.xlsx)**
 
-Both files contain the same 200 cases. Each row has two matching IDs, an experimental ΔΔG, a SEAMS (L20) prediction, the original and sign-adjusted third-party FoldX scores, and the two absolute errors. All measurements and errors are in kcal/mol.
+Both files contain the same 551 antibody–antigen records from the original SEAMS study. Every row includes an experimental ΔΔG and a SEAMS (L20) prediction in kcal/mol. The group includes 12 records with a second classification, each counted once.
 
-Every row belongs to the **AB/AG** group. Of the antibody–antigen records, 423 had an experimental value and both predictions. We sorted the SHA-256 hashes of their UTF-8 `S_id` strings in ascending order and took the first 200 distinct IDs. Selection was independent of scores and errors.
+**FoldX coverage.** Filter the CSV by `foldx_status = matched` or the workbook by `已匹配` for all 423 records with a third-party FoldX prediction. The remaining 128 rows have blank FoldX fields. The manuscript reports a separate FoldX set of 548 records in Supplementary Table R2.1. Its original scores are unavailable in this archive.
 
 The [source code](src/) and [scripts](scripts/) are unchanged. The full input tables, self-test fixtures and run outputs are absent from this checkout. The [study documentation](docs/DATA.md) describes the original study. Reproducing its full results requires additional files.
 
