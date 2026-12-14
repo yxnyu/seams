@@ -1,0 +1,12 @@
+## our label vs SKEMPI-recomputed RT ln(Kd_mut/Kd_wt)
+   n=3945 | corr(our, skempi@298.15K) 0.9999, max|diff| 0.6777 | corr(our, skempi@own T) 1.0000, max|diff| 0.5837
+
+## file ddG vs our label on matched single keys (is the file the same quantity, flipped?)
+   Flex ddG  n=2751 | corr(our, file) -0.9964 | max|our + file| 2.6825 | median|our + file| 0.00008 | mean our +1.250, mean file -1.248
+   FoldX     n=2879 | corr(our, file) -0.9970 | max|our + file| 2.6825 | median|our + file| 0.00008 | mean our +1.293, mean file -1.291
+   StaB-ddG  n=909 | corr(our, file) -0.9932 | max|our + file| 2.6825 | median|our + file| 0.00007 | mean our +1.116, mean file -1.111
+
+## each file's own prediction vs its own ddG label (their rows, single only): sign of the correlation
+   Flex ddG  n=2910 | Spearman(pred, file ddG) +0.386 | Pearson +0.217
+   FoldX     n=3038 | Spearman(pred, file ddG) +0.419 | Pearson +0.388
+   StaB-ddG  n=944 | Spearman(pred, file ddG) +0.441 | Pearson +0.436

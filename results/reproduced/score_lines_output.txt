@@ -1,0 +1,26 @@
+predictions per arm: {'O': 3945, 'B': 3945, 'L5': 3945, 'L10': 3945, 'L20': 3945}
+complete arms: ['B', 'L5', 'L10', 'L20']
+
+##### n=3945 samples, 125 clusters, bootstrap 2000 reps
+  O    lines -     Pearson 0.451 [0.395, 0.507]  Spearman 0.455 [0.410, 0.496]  MAE 1.02 [0.85, 1.20]
+  B    lines 0.0   Pearson 0.522 [0.467, 0.570]  Spearman 0.506 [0.465, 0.546]  MAE 0.98 [0.80, 1.15]
+  L5   lines 3.5   Pearson 0.505 [0.455, 0.556]  Spearman 0.514 [0.473, 0.554]  MAE 0.99 [0.81, 1.17]
+  L10  lines 8.5   Pearson 0.522 [0.478, 0.566]  Spearman 0.529 [0.490, 0.564]  MAE 0.98 [0.80, 1.16]
+  L20  lines 14.3  Pearson 0.537 [0.491, 0.579]  Spearman 0.535 [0.496, 0.574]  MAE 0.97 [0.80, 1.15]
+  L10-B     (PRIMARY)  dPearson +0.000 [-0.020, +0.029]   dSpearman +0.023 [+0.001, +0.045] *   dMAE -0.002 [-0.018, +0.013]
+  L5-B      (secondary) dPearson -0.017 [-0.056, +0.024]   dSpearman +0.008 [-0.015, +0.032]   dMAE +0.008 [-0.007, +0.023]
+  L20-B     (secondary) dPearson +0.015 [-0.005, +0.041]   dSpearman +0.029 [+0.009, +0.050] *   dMAE -0.010 [-0.022, +0.000]
+  L20-L10   (secondary) dPearson +0.014 [-0.006, +0.031]   dSpearman +0.006 [-0.008, +0.021]   dMAE -0.008 [-0.022, +0.005]
+  L10-L5    (secondary) dPearson +0.017 [-0.010, +0.044]   dSpearman +0.015 [-0.012, +0.039]   dMAE -0.010 [-0.025, +0.006]
+  B-O       (reference) dPearson +0.071 [+0.037, +0.107] *   dSpearman +0.051 [+0.031, +0.072] *   dMAE -0.043 [-0.060, -0.028] *
+  L10-O     (reference) dPearson +0.072 [+0.042, +0.102] *   dSpearman +0.074 [+0.051, +0.099] *   dMAE -0.045 [-0.066, -0.028] *
+  trend: Pearson change per +10 lines +0.014 [+0.004, +0.026]  (exploratory, 4 points)
+  prediction agreement: r(O,B)=0.84  r(O,L5)=0.79  r(O,L10)=0.78  r(O,L20)=0.76  r(B,L5)=0.83  r(B,L10)=0.83  r(B,L20)=0.81  r(L5,L10)=0.87  r(L5,L20)=0.86  r(L10,L20)=0.87
+
+protocol-drift check (prediction level; B-old = the earlier 1,000, B2 = the later 2,945):
+  B-old  n=1000  label mean 0.97 sd 1.70 | B prediction mean 0.77 sd 0.77 | Pearson 0.571
+  B2     n=2945  label mean 1.00 sd 1.79 | B prediction mean 0.79 sd 0.77 | Pearson 0.506
+  B    prediction mean 0.79 sd 0.77
+  L5   prediction mean 0.76 sd 0.79
+  L10  prediction mean 0.77 sd 0.82
+  L20  prediction mean 0.76 sd 0.87
