@@ -1,0 +1,53 @@
+{
+  "enzyme": {
+    "CENZ-7788d7a1dad689e14eb7": "# ACTIVE SITE MUTATION CARD (v2)\n\n## Enzyme Overview\n  enzyme_id: ENZ-628DBA\n  enzyme_class: oxidoreductase (EC 1)\n  cofactor: NAP\n  n_residues: 353\n  active_site_residues: 22\n  reaction_ph: 6.5\n  reaction_temperature: 30°C\n\n## Substrate Detail\n  substrate: 4-coumaryl aldehyde\n  smiles: C(\\C=C\\C1=CC=C(C=C1)O)=O\n  formula: C9H8O2\n  molecular_weight_da: 148.2\n  heavy_atoms: 11\n  rings: 1 (aromatic 1)\n  rotatable_bonds: 2\n  tpsa_a2: 37.3\n  clogp: 1.60\n  key_features: 1 aromatic ring(s); net charge 0; 1 H-bond donor(s), 2 acceptor(s); rigid\n  pocket_context: 10 residues line the pocket within 4.5 A of the bound ligand; 32 within 8.0 A (pose source: sdf)\n\n## Mutation\n  site: LEU397\n  substitution: LEU -> TRP\n  secondary_structure: unavailable\n\n## Mutation Physicochemistry\n  delta_volume_A3: +61.1  (167 -> 228)\n  delta_hydrophobicity: -4.7  (Kyte-Doolittle: 3.8 -> -0.9)\n  charge_change: none (both +0)\n  aromaticity: gained\n  shape: branched_aliphatic -> large_aromatic\n  hbond_change: donors +1\n  predicted_consequences: larger side chain may fill cavity or cause clash; new aromatic ring enables pi-stacking and CH-pi interactions; increased H-bonding capability\n\n## Site Properties\n  site_role: second_shell\n  distance_to_substrate_a: 5.5\n  distance_to_cofactor_a: 8.6\n  sasa_a2: 37.1\n  percent_exposed: 18.5\n  mean_bfactor: 5.2\n\n## Nearby Residues (within 5 A)\n  rank=1 site=VAL396 distance=1.3A dist_to_substrate=9.4A\n  rank=2 site=THR398 distance=1.3A dist_to_substrate=8.8A\n  rank=3 site=THR411 distance=1.6A dist_to_substrate=12.1A\n  rank=4 site=TYR373 distance=2.0A dist_to_substrate=2.9A BINDING_SITE\n  rank=5 site=GLY401 distance=2.3A dist_to_substrate=10.9A\n  rank=6 site=PHE374 distance=2.4A dist_to_substrate=5.5A\n  rank=7 site=LEU395 distance=2.6A dist_to_substrate=4.1A BINDING_SITE\n  rank=8 site=SER399 distance=2.9A dist_to_substrate=9.3A\n\n## Binding-Site Residues (derived: within 4.5 A of the bound substrate)\n  TYR373: dist_to_substrate=2.9A dist_to_mutation_site=2.0A\n  LEU395: dist_to_substrate=4.1A dist_to_mutation_site=2.6A\n  THR327: dist_to_substrate=2.4A dist_to_mutation_site=5.5A\n  TRP336: dist_to_substrate=2.5A dist_to_mutation_site=5.6A\n  VAL580: dist_to_substrate=3.7A dist_to_mutation_site=6.1A\n  ASN390: dist_to_substrate=3.4A dist_to_mutation_site=6.7A\n  TYR391: dist_to_substrate=3.3A dist_to_mutation_site=8.1A\n  GLY579: dist_to_substrate=2.8A dist_to_mutation_site=8.4A\n  HIS330: dist_to_substrate=4.3A dist_to_mutation_site=9.1A\n  ALA556: dist_to_substrate=3.0A dist_to_mutation_site=10.2A\n\n## Provenance\n  structure_method: X-ray crystallography\n  resolution: not stated\n  sasa_method: Shrake-Rupley\n  contact_cutoff: 5.0 A\n  substrate_pose: sdf\n  binding_site_source: derived: within 4.5 A of the bound substrate\n  secondary_structure_source: unavailable",
+    "CENZ-918f24cc35cbdb88b098": "# ACTIVE SITE MUTATION CARD (v2)\n\n## Enzyme Overview\n  enzyme_id: ENZ-628DBA\n  enzyme_class: oxidoreductase (EC 1)\n  cofactor: NAP\n  n_residues: 353\n  active_site_residues: 24\n  reaction_ph: 6.5\n  reaction_temperature: 30°C\n\n## Substrate Detail\n  substrate: sinapyl aldehyde\n  smiles: COC1=CC(=CC(=C1O)OC)C=CC=O\n  formula: C11H12O4\n  molecular_weight_da: 208.2\n  heavy_atoms: 15\n  rings: 1 (aromatic 1)\n  rotatable_bonds: 4\n  tpsa_a2: 55.8\n  clogp: 1.62\n  key_features: 1 aromatic ring(s); net charge 0; 1 H-bond donor(s), 4 acceptor(s)\n  pocket_context: 12 residues line the pocket within 4.5 A of the bound ligand; 40 within 8.0 A (pose source: sdf)\n\n## Mutation\n  site: LEU397\n  substitution: LEU -> TRP\n  secondary_structure: unavailable\n\n## Mutation Physicochemistry\n  delta_volume_A3: +61.1  (167 -> 228)\n  delta_hydrophobicity: -4.7  (Kyte-Doolittle: 3.8 -> -0.9)\n  charge_change: none (both +0)\n  aromaticity: gained\n  shape: branched_aliphatic -> large_aromatic\n  hbond_change: donors +1\n  predicted_consequences: larger side chain may fill cavity or cause clash; new aromatic ring enables pi-stacking and CH-pi interactions; increased H-bonding capability\n\n## Site Properties\n  site_role: second_shell\n  distance_to_substrate_a: 5.6\n  distance_to_cofactor_a: 8.6\n  sasa_a2: 37.1\n  percent_exposed: 18.5\n  mean_bfactor: 5.2\n\n## Nearby Residues (within 5 A)\n  rank=1 site=VAL396 distance=1.3A dist_to_substrate=9.2A\n  rank=2 site=THR398 distance=1.3A dist_to_substrate=8.1A\n  rank=3 site=THR411 distance=1.6A dist_to_substrate=11.7A\n  rank=4 site=TYR373 distance=2.0A dist_to_substrate=2.9A BINDING_SITE\n  rank=5 site=GLY401 distance=2.3A dist_to_substrate=11.0A\n  rank=6 site=PHE374 distance=2.4A dist_to_substrate=5.1A\n  rank=7 site=LEU395 distance=2.6A dist_to_substrate=4.1A BINDING_SITE\n  rank=8 site=SER399 distance=2.9A dist_to_substrate=8.3A\n\n## Binding-Site Residues (derived: within 4.5 A of the bound substrate)\n  TYR373: dist_to_substrate=2.9A dist_to_mutation_site=2.0A\n  LEU395: dist_to_substrate=4.1A dist_to_mutation_site=2.6A\n  THR327: dist_to_substrate=2.6A dist_to_mutation_site=5.5A\n  TRP336: dist_to_substrate=2.3A dist_to_mutation_site=5.6A\n  HIS347: dist_to_substrate=3.5A dist_to_mutation_site=5.7A\n  VAL580: dist_to_substrate=3.3A dist_to_mutation_site=6.1A\n  ASN390: dist_to_substrate=3.3A dist_to_mutation_site=6.7A\n  CYS443: dist_to_substrate=3.1A dist_to_mutation_site=7.7A\n  TYR391: dist_to_substrate=3.0A dist_to_mutation_site=8.1A\n  GLY579: dist_to_substrate=2.6A dist_to_mutation_site=8.4A\n\n## Provenance\n  structure_method: X-ray crystallography\n  resolution: not stated\n  sasa_method: Shrake-Rupley\n  contact_cutoff: 5.0 A\n  substrate_pose: sdf\n  binding_site_source: derived: within 4.5 A of the bound substrate\n  secondary_structure_source: unavailable",
+    "CENZ-ab123227e2a3e41d41a5": "# ACTIVE SITE MUTATION CARD (v2)\n\n## Enzyme Overview\n  enzyme_id: ENZ-628DBA\n  enzyme_class: oxidoreductase (EC 1)\n  cofactor: NAP\n  n_residues: 353\n  active_site_residues: 21\n  reaction_ph: 6.5\n  reaction_temperature: 30°C\n\n## Substrate Detail\n  substrate: coniferyl aldehyde\n  smiles: COC1=C(C=CC(=C1)C=CC=O)O\n  formula: C10H10O3\n  molecular_weight_da: 178.2\n  heavy_atoms: 13\n  rings: 1 (aromatic 1)\n  rotatable_bonds: 3\n  tpsa_a2: 46.5\n  clogp: 1.61\n  key_features: 1 aromatic ring(s); net charge 0; 1 H-bond donor(s), 3 acceptor(s)\n  pocket_context: 12 residues line the pocket within 4.5 A of the bound ligand; 38 within 8.0 A (pose source: sdf)\n\n## Mutation\n  site: LEU397\n  substitution: LEU -> TRP\n  secondary_structure: unavailable\n\n## Mutation Physicochemistry\n  delta_volume_A3: +61.1  (167 -> 228)\n  delta_hydrophobicity: -4.7  (Kyte-Doolittle: 3.8 -> -0.9)\n  charge_change: none (both +0)\n  aromaticity: gained\n  shape: branched_aliphatic -> large_aromatic\n  hbond_change: donors +1\n  predicted_consequences: larger side chain may fill cavity or cause clash; new aromatic ring enables pi-stacking and CH-pi interactions; increased H-bonding capability\n\n## Site Properties\n  site_role: second_shell\n  distance_to_substrate_a: 5.6\n  distance_to_cofactor_a: 8.6\n  sasa_a2: 37.1\n  percent_exposed: 18.5\n  mean_bfactor: 5.2\n\n## Nearby Residues (within 5 A)\n  rank=1 site=VAL396 distance=1.3A dist_to_substrate=9.4A\n  rank=2 site=THR398 distance=1.3A dist_to_substrate=8.1A\n  rank=3 site=THR411 distance=1.6A dist_to_substrate=11.7A\n  rank=4 site=TYR373 distance=2.0A dist_to_substrate=3.1A BINDING_SITE\n  rank=5 site=GLY401 distance=2.3A dist_to_substrate=11.0A\n  rank=6 site=PHE374 distance=2.4A dist_to_substrate=5.7A\n  rank=7 site=LEU395 distance=2.6A dist_to_substrate=4.2A BINDING_SITE\n  rank=8 site=SER399 distance=2.9A dist_to_substrate=8.4A\n\n## Binding-Site Residues (derived: within 4.5 A of the bound substrate)\n  TYR373: dist_to_substrate=3.1A dist_to_mutation_site=2.0A\n  LEU395: dist_to_substrate=4.2A dist_to_mutation_site=2.6A\n  THR327: dist_to_substrate=2.6A dist_to_mutation_site=5.5A\n  TRP336: dist_to_substrate=2.6A dist_to_mutation_site=5.6A\n  HIS347: dist_to_substrate=3.7A dist_to_mutation_site=5.7A\n  VAL580: dist_to_substrate=3.9A dist_to_mutation_site=6.1A\n  ASN390: dist_to_substrate=3.4A dist_to_mutation_site=6.7A\n  CYS443: dist_to_substrate=3.3A dist_to_mutation_site=7.7A\n  TYR391: dist_to_substrate=3.2A dist_to_mutation_site=8.1A\n  GLY579: dist_to_substrate=2.8A dist_to_mutation_site=8.4A\n\n## Provenance\n  structure_method: X-ray crystallography\n  resolution: not stated\n  sasa_method: Shrake-Rupley\n  contact_cutoff: 5.0 A\n  substrate_pose: sdf\n  binding_site_source: derived: within 4.5 A of the bound substrate\n  secondary_structure_source: unavailable"
+  },
+  "nucleic": {
+    "1DNH": {
+      "1B": {
+        "base": 89,
+        "sugar": 196,
+        "phosphate": 3,
+        "total": 288,
+        "nucleotides": 11
+      }
+    },
+    "1YTB": {
+      "5D": {
+        "Control": {
+          "recovered": 362,
+          "total": 480,
+          "seconds": "18.930219"
+        },
+        "SEAMS": {
+          "recovered": 362,
+          "total": 480,
+          "seconds": "7.662903"
+        }
+      }
+    },
+    "8D28": {
+      "1B": {
+        "base": 173,
+        "sugar": 20,
+        "phosphate": 0,
+        "total": 193,
+        "nucleotides": 8
+      },
+      "5D": {
+        "Control": {
+          "recovered": 153,
+          "total": 193,
+          "seconds": "33.576914"
+        },
+        "SEAMS": {
+          "recovered": 153,
+          "total": 193,
+          "seconds": "11.795443"
+        }
+      }
+    }
+  }
+}
