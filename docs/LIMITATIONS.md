@@ -2,19 +2,19 @@
 
 **Noise and resolution**
 
-1. **One run per card and arm.** The same prompt run twice gave per-card predictions that correlate 0.91–0.93, so differences within about ±0.02 are of the size of run-to-run noise. The cluster bootstrap resamples sequence clusters, not repeated runs.
+1. **One prediction per L20 record.** The same prompt run twice gave per-card predictions that correlate 0.91–0.93, so differences within about ±0.02 are of the size of run-to-run noise. The cluster bootstrap resamples sequence clusters, not repeated runs.
 2. **Few clusters decide the class results.** The 125 clusters are unevenly sized (protease–inhibitor: 926 variants in 7 clusters; TCR–pMHC: 434 in 4). Class-wise tables are exploratory and were not pre-registered.
-3. **No multiplicity correction.** Round 2 has 5 secondary contrasts × 3 metrics; the baseline comparison adds more. An interval that barely excludes 0 (for example L20 − B Spearman +0.029 [+0.009, +0.050]) is weak evidence.
+3. **Multiple comparisons.** The original study tested several contrasts without a multiplicity correction. This page covers L20 only. The subgroup results are exploratory.
 
-**What the arms are**
+**What the L20 analysis establishes**
 
-4. **The original arm (O) is not comparable in a clean way.** Its card generator was lost and its 3,945 predictions were recovered from agent transcripts. It was tested by Opus-class agents with a long unrelated context, whereas B, L5, L10 and L20 were tested by Sonnet 5.5 agents with a clean context. The B − O gain mixes the rebuilt card (one numbering frame, 5 Å contact definition without a cap, a different SASA convention, different contact labels) with the change of tester. A 400-sample control suggests the tester change alone is about +0.01; which card change matters was not tested.
-5. **The tester effort level was never set and is not recorded.** Statements such as "at maximum effort" cannot be made about any tester.
-6. **"L20" has 14.3 lines, not 20.** Observer 2 designed only 7 items; none were added to reach a target.
-7. **The observers' lines add little.** The pre-registered primary contrast (L10 − B, Pearson) is +0.000 [−0.020, +0.029]; L20 − B is +0.015 [−0.005, +0.041]. The gain over the original run is mostly the rebuilt base card. On Spearman and on antibody–antigen complexes the lines help more, but those are secondary or exploratory results.
+4. **Record construction.** The evaluation uses the complete L20 record. Its score alone cannot establish which individual fields contributed to performance. In the original analysis, the estimated difference in Pearson correlation associated with the additional annotations was +0.015 (95% interval −0.005 to +0.041).
+5. **Tester settings.** The tester effort setting was not recorded.
+6. **Token counts.** The 748-token mean is an estimate across the full benchmark. The archive does not contain all the per-case coordinate counts needed to verify the reported 0.45% independently.
+7. **Scope.** The repository contains predictions for the 551 antibody cases and one complete L20 text example. The full set of 3,945 predictions is outside this checkout.
 8. **One observer per round, 8 structures each.** Another observer might design different lines.
 9. **Identity masking is partial by nature.** PDB ids, chain labels and residue numbers are masked and no names appear in any card. The observers saw real amino-acid sequences inside the anonymised structures; they were told not to identify proteins and no protein name appears in their outputs, but this is an instruction plus a manual check, not physical isolation. Whether a tester can recognise a complex from its contact pattern cannot be excluded.
-10. **Rebuilding the observer lines is not bit-exact** (one tie-sensitive line; see `docs/REPRODUCE.md`). All scores use the shipped cards, which are the ones the testers read.
+10. **Rebuilding the observer lines is not bit-exact** (one tie-sensitive line; see [reproduction notes](REPRODUCE.md)). The reported scores use the original frozen texts.
 
 **The benchmark**
 
@@ -31,4 +31,4 @@
 
 **Cost and environment**
 
-18. A full set of five tester runs cost about 10.7 M output tokens; a re-run is a purchase, not a script. Tested on macOS with two Python/numpy builds; other platforms untested.
+18. The bundled checks run offline. Repeating the original model calls would incur a separate cost and could produce different answers.

@@ -15,25 +15,25 @@ The [CSV](../cases/SEAMS_antibody_cases.csv) and [Excel workbook](../cases/SEAMS
 
 The workbook calculates each absolute error from unrounded values and displays four decimal places.
 
-The inventory below describes the original study archive. The current checkout omits the full datasets, example structures and run outputs. The historical results refer to the full study.
+The inventory below describes the original study archive. The source code is in this repository. The full input and output files are held separately. Historical results refer to the full study.
 
-## Original study archive
+## L20 files in the original study archive
 
 | Path | Content | Labels inside? |
 |---|---|---|
 | `data/samples_3945.tsv` | the 3,945 variants: `sample_id`, `complex_id`, `pdb_id`, chain groups, chain, residue number, numbering, wild-type and mutant residue | no |
 | `data/alias_S_to_sample_id.tsv` | the opaque card key `S_id` (the only identifier a tester saw) ↔ the real `sample_id`. **Private mapping: never give it to a blind agent.** | no |
 | `data/clusters_60pct.tsv` | `S_id`, `sample_id`, 60 %-identity sequence cluster (MMseqs2) | no |
-| `data/cards/cards_{base,L5,L10,L20}.json.gz` | the cards, `{S_id: text}`; `SHA256SUMS_uncompressed` has the hashes frozen before testing | no |
-| `data/predictions/{O,B,L5,L10,L20}.tsv` | `S_id`, `sample_id`, `pred_ddg`, `batch`: every prediction of every arm, exactly as stored | no |
-| `data/derived/*.json.gz` | the numbers behind each base card (`base_fields`) and the line lists of observer 1 and 2 (parsed by the ridge analysis) | no |
+| `data/cards/cards_L20.json.gz` | the final L20 records, `{S_id: text}`; `SHA256SUMS_uncompressed` has the hashes frozen before testing | no |
+| `data/predictions/L20.tsv` | `S_id`, `sample_id`, `pred_ddg`, `batch`: saved L20 predictions | no |
+| `data/derived/*.json.gz` | structured fields and the two annotation lists used with `data/cards/cards_base.json.gz` to reassemble L20 | no |
 | `data/observers/` | observer 1 and 2: prompt (observer 1), full output, the workspace each one was given (`ws1`, `ws2`), `SHA256SUMS` | no |
-| `data/expected/` | `labels.sha256`, `batches.json` (160 batches), `task_files.sha256`, `lines_per_card.json` | no |
-| `data/ids_*.json` | id lists: all 3,945, the 1,000-variant control B, the other 2,945 | no |
+| `data/expected/` | `labels.sha256`, `batches.json` (40 L20 batches), `task_files.sha256`, `lines_per_card.json` | no |
+| `data/ids_*.json` | includes the list of 3,945 study identifiers | no |
 | `src/ppi_iface/` | the project library, vendored **unmodified** (it computes the numbers on the base card and the SKEMPI row filter) | – |
 | `src/bcards/`, `src/observers/` | the card builder, and the two observer modules exactly as the observers wrote them | – |
 | `examples/selftest/` | three PDB entries (1CHO, 1KNE, 3EQY) and the original outputs for them | – |
-| `results/original/` | the outputs of the study's runs, the reference for `verify.py` | – |
+| `results/original/` | the outputs of the study's runs, the reference for matching historical reports only | – |
 
 Where a prediction is stored as text, it is stored exactly as the tester wrote it (one decimal).
 
@@ -41,7 +41,7 @@ Where a prediction is stored as text, it is stored exactly as the tester wrote i
 
 | What | Why | How to get it |
 |---|---|---|
-| `skempi_v2.csv` and the SKEMPI PDB files | third-party database | `scripts/fetch_external.sh` (CSV, pinned and checksummed); the PDB archive link is in `docs/REPRODUCE.md` |
+| `skempi_v2.csv` and the SKEMPI PDB files | third-party database | `scripts/fetch_external.sh` (CSV, pinned and checksummed); structures come from SKEMPI 2.0 |
 | the ΔΔG labels | derived from SKEMPI | `python scripts/make_labels.py` (checks their sha256) |
 | external baseline predictions | third-party | `scripts/fetch_external.sh` |
 | anonymised structures (90 MB) | rebuildable | `scripts/build_cards.py` |
