@@ -251,7 +251,7 @@ def main() -> None:
     sets = {"base": Xb}
     for k in range(1, 9):
         sets[f"+items 1-{k}"] = np.hstack([Xb, Xo[:, item <= k]])
-    ix_sets = {"ALL 3,945 samples": np.arange(len(S)), "the 1,000 control samples": np.array([i for i, s in enumerate(S) if s in b1000])}
+    ix_sets = {"All samples": np.arange(len(S)), "Control subset": np.array([i for i, s in enumerate(S) if s in b1000])}
     P: dict = {}
     for nm in sets:
         P[("ridge", nm)] = oof(sets[nm], y, g, "ridge")

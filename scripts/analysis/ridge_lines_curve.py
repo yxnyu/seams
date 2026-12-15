@@ -81,7 +81,7 @@ def main():
     P = {}
     for nm, X in {**sets, **cum}.items():
         P[('ridge', nm)] = r1.oof(X, y, g, 'ridge'); r1.log('fitted ridge', nm)
-    print('\n--- ridge Pearson (all 3,945) by feature set:')
+    print(f'\n--- ridge Pearson (n={len(S)}) by feature set:')
     for nm in list(sets) + list(cum): print(f'   {nm:26s} {r1.pear(P[("ridge", nm)], y):.3f}')
     for nm in sets: P[('hgb', nm)] = r1.oof(sets[nm], y, g, 'hgb'); r1.log('fitted hgb', nm)
     ix_sets = {"All samples": np.arange(len(S))}
