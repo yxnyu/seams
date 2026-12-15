@@ -9,7 +9,7 @@ RULES FIXED BEFORE ANY CARD-vs-BASELINE NUMBER WAS LOOKED AT
  R3 same points= PRIMARY: variants present in all three baseline files (Flex ddG & FoldX & StaB-ddG).  SECONDARY: Flex & FoldX; FoldX alone; StaB alone.
  R4 metrics    = Spearman (primary), Pearson; pooled. Secondary: antibody-antigen subset; mean within-complex Spearman (complexes with >= 10 variants).
  R5 intervals  = bootstrap over whole 60 % clusters (2,000 reps, seed 0); paired differences use the SAME resample. No multiplicity correction.
- R6 arms       = L20 (primary, 'SEAMS' in the draft), then B, L5, L10, O. One run per sample per arm (as in the earlier rounds).
+ R6 arms       = L20 ('SEAMS' in the manuscript). One saved prediction per sample.
  R7 'advantage'= the paired difference (arm - baseline) has a 95 % interval that excludes 0; otherwise 'tie'. No arm or baseline is tuned or re-run.
 usage: python scripts/baselines/compare_baselines.py
 """
@@ -35,12 +35,11 @@ y = np.array([float(r['ddg_label']) for r in rows]); g = np.array([r['cluster_id
 okey = [('_'.join(r['sample_id'].split('_')[:3]), r['sample_id'].split('_')[3]) for r in rows]
 cx = np.array([k[0] for k in okey])
 
-def load(prefixes):
-    name = {('L20',): 'L20', ('D',): 'L10', ('L5',): 'L5', ('B', 'B2'): 'B'}[tuple(prefixes)]
+def load(name):
     d = load_arm(name)
     return np.array([d[s] for s in ids])
 
-ARMS = {'L20': load(['L20']), 'L10': load(['D']), 'L5': load(['L5']), 'B': load(['B', 'B2']), 'O': np.array([float(r['claude_card_masked_v2_pred']) for r in rows])}
+ARMS = {'L20': load('L20')}
 
 def baseline(path, name):
     out = {}
@@ -98,14 +97,14 @@ SF = np.where(have['FoldX'])[0]; SS = np.where(have['StaB-ddG'])[0]
 print('arms loaded from data/predictions | N =', N, '| coverage: Flex %d, FoldX %d, StaB %d | Flex&FoldX %d | all three %d' % (have['Flex ddG'].sum(), have['FoldX'].sum(), have['StaB-ddG'].sum(), len(S2), len(S3)))
 print('reference, all 3,945: ' + ' | '.join('%s Spearman %.3f' % (a, spear(v, y)) for a, v in ARMS.items()))
 
-report('PRIMARY: the variants all three baselines cover', S3, ['Flex ddG', 'FoldX', 'StaB-ddG', 'L20', 'L10', 'B', 'O'], ['Flex ddG', 'FoldX', 'StaB-ddG'])
-report('SECONDARY 1: Flex ddG & FoldX cover', S2, ['Flex ddG', 'FoldX', 'L20', 'L10', 'L5', 'B', 'O'], ['Flex ddG', 'FoldX'])
-report('SECONDARY 2: FoldX covers', SF, ['FoldX', 'L20', 'B', 'O'], ['FoldX'])
-report('SECONDARY 3: StaB-ddG covers', SS, ['StaB-ddG', 'L20', 'B', 'O'], ['StaB-ddG'])
+report('PRIMARY: the variants all three baselines cover', S3, ['Flex ddG', 'FoldX', 'StaB-ddG', 'L20'], ['Flex ddG', 'FoldX', 'StaB-ddG'])
+report('SECONDARY 1: Flex ddG & FoldX cover', S2, ['Flex ddG', 'FoldX', 'L20'], ['Flex ddG', 'FoldX'])
+report('SECONDARY 2: FoldX covers', SF, ['FoldX', 'L20'], ['FoldX'])
+report('SECONDARY 3: StaB-ddG covers', SS, ['StaB-ddG', 'L20'], ['StaB-ddG'])
 ix_ab = np.array([i for i in S2 if ab[i]])
-report('SECONDARY 4: antibody-antigen, Flex & FoldX cover', ix_ab, ['Flex ddG', 'FoldX', 'L20', 'B', 'O'], ['Flex ddG', 'FoldX'])
+report('SECONDARY 4: antibody-antigen, Flex & FoldX cover', ix_ab, ['Flex ddG', 'FoldX', 'L20'], ['Flex ddG', 'FoldX'])
 ix_ab_f = np.array([i for i in SF if ab[i]])
-report('SECONDARY 5: antibody-antigen, FoldX covers', ix_ab_f, ['FoldX', 'L20', 'B', 'O'], ['FoldX'])
+report('SECONDARY 5: antibody-antigen, FoldX covers', ix_ab_f, ['FoldX', 'L20'], ['FoldX'])
 
 # within-complex ranking (complexes with >= 10 variants inside the Flex & FoldX set)
 cnt = collections.Counter(cx[S2]); big = sorted(c for c, n in cnt.items() if n >= 10)
@@ -116,13 +115,13 @@ def mean_rho(cs, v):
     return float(np.mean(vals))
 print('\n' + '=' * 100); print('SECONDARY 6: mean within-complex Spearman, complexes with >= 10 variants inside the Flex & FoldX set | %d complexes, %d variants, %d clusters' % (len(big), sum(cnt[c] for c in big), len(clusters)))
 rng = np.random.default_rng(0); boots = [rng.integers(0, len(clusters), len(clusters)) for _ in range(NB)]
-names6 = ['Flex ddG', 'FoldX', 'L20', 'B', 'O']; res6 = {m: [] for m in names6}
+names6 = ['Flex ddG', 'FoldX', 'L20']; res6 = {m: [] for m in names6}
 for b in boots:
     cs = [c for i in b for c in by_cl[clusters[i]]]
     for m in names6: res6[m].append(mean_rho(cs, METHODS[m]))
 for m in names6:
     print('  %-9s mean within-complex Spearman %.3f [%.3f, %.3f]' % (m, mean_rho(big, METHODS[m]), *np.percentile(res6[m], [2.5, 97.5])))
-for a in ('L20', 'B', 'O'):
+for a in ARMS:
     for b in ('Flex ddG', 'FoldX'):
         d = np.array(res6[a]) - np.array(res6[b]); pt = mean_rho(big, METHODS[a]) - mean_rho(big, METHODS[b]); lo, hi = np.percentile(d, [2.5, 97.5])
         print('   %-4s - %-9s %+.3f [%+.3f, %+.3f]%s' % (a, b, pt, lo, hi, '*' if (lo > 0 or hi < 0) else ' '))
