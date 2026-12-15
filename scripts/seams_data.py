@@ -14,7 +14,20 @@ DATA = ROOT / "data"
 EXT = ROOT / "external"          # downloaded / derived locally, git-ignored
 RESULTS = ROOT / "results"
 SRC = ROOT / "src"
-ARM_NAMES = ("L20",)
+ARM_NAMES = ("seams_ppi",)
+
+# The frozen v1 series number determines both the archive filenames
+# and the original shuffle seed and task IDs.
+V1_PPI_SERIES = 20
+V1_PPI_STEM = f"L{V1_PPI_SERIES}"
+
+
+def archive_path(path: Path) -> Path:
+    """Prefer the current filename, accepting the matching frozen input."""
+    if path.exists() or path.name not in {"seams_ppi.tsv", "cards_seams_ppi.json.gz"}:
+        return path
+    legacy = path.with_name(path.name.replace("seams_ppi", V1_PPI_STEM))
+    return legacy if legacy.is_file() else path
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -25,7 +38,7 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 def load_arm_text(name: str) -> dict[str, str]:
     """{S_id: prediction exactly as stored (text)} for a saved prediction table."""
-    return {r["S_id"]: r["pred_ddg"] for r in read_tsv(DATA / "predictions" / f"{name}.tsv")}
+    return {r["S_id"]: r["pred_ddg"] for r in read_tsv(archive_path(DATA / "predictions" / f"{name}.tsv"))}
 
 
 def load_arm(name: str) -> dict[str, float]:
@@ -70,7 +83,7 @@ def load_rows() -> list[dict[str, str]]:
     return rows
 
 def scoring_options(description, default_boot):
-    """Allow optional comparison tables without requiring them for L20."""
+    """Allow optional comparison tables without requiring them for seams_ppi."""
     import argparse
     import re
     parser = argparse.ArgumentParser(description=description)

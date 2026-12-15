@@ -1,4 +1,4 @@
-"""Exploratory summaries for L20 and optional comparison tables.
+"""Exploratory summaries for seams_ppi and optional comparison tables.
 The same resampled clusters are used for paired differences.
 """
 import collections, csv, json, sys
@@ -31,8 +31,8 @@ def report(title, ix):
         values["mean(all)"] = np.mean(list(P.values()), axis=0)
     fns = {name: (lambda s, v=v: pear(v[s], y[s])) for name, v in values.items()}
     for name, v in values.items():
-        if name != "L20":
-            fns[name + " minus L20"] = lambda s, v=v: pear(v[s], y[s]) - pear(P["L20"][s], y[s])
+        if name != "seams_ppi":
+            fns[name + " minus seams_ppi"] = lambda s, v=v: pear(v[s], y[s]) - pear(P["seams_ppi"][s], y[s])
     ci = boot(ix, fns)
     print(f"{title} n={len(ix)} clusters={len(set(g[ix]))}")
     for label, fn in fns.items():

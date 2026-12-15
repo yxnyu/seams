@@ -1,4 +1,4 @@
-"""Score L20 with paired cluster resampling. Additional tables are optional.
+"""Score seams_ppi with paired cluster resampling. Additional tables are optional.
 usage: python scripts/score_arms.py [--boot 2000] [--compare NAME]
 """
 import collections, sys

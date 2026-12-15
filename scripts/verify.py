@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL, REPRODUCED = ROOT / "results" / "original", ROOT / "results" / "reproduced"
 
 CHECKS = [
-    "score_blind_output.txt",            # L20 scoring report
-    "score_blind_by_class_output.txt",   # L20 by SKEMPI class (exploratory)
-    "score_lines_output.txt",            # L20 cluster bootstrap
+    "score_blind_output.txt",            # seams_ppi scoring report
+    "score_blind_by_class_output.txt",   # seams_ppi by SKEMPI class (exploratory)
+    "score_lines_output.txt",            # seams_ppi cluster bootstrap
     "score_lines_extra_output.txt",      # exploratory summaries
     "inspect_baselines_output.txt",      # structure and coverage of the four StaB-ddG files
     "check_sign_output.txt",             # sign convention of the baseline files

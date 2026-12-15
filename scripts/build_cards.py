@@ -1,10 +1,10 @@
-"""Rebuild the L20 records using the common body and both annotation modules.
+"""Rebuild the seams_ppi records using the common body and both annotation modules.
 
 Nothing in this chain reads a label, a cluster file or a prediction.
 
 usage: python scripts/build_cards.py --pdb-dir <folder with <pdb_id>.pdb files> [--out build] [--complex ID ...] [--processes 4]
 
-The comparison uses the original L20 archive in data/cards/ (same key, same text). The observer
+The comparison uses the original seams_ppi archive in data/cards/ (same key, same text). The observer
 lines are identical except for one tie-sensitive part: the list of H-bond partner atoms at the end of the "best mutant rotamer" line (order, and
 which three are shown when more qualify, vary with the hash seed and the numpy / scipy build). The check reports those cards separately; the exit
 code is 1 for other differences, missing records or module errors. The script fixes PYTHONHASHSEED=0 so that a rebuild is repeatable; the study's own seed was not recorded.
@@ -33,6 +33,7 @@ if os.environ.get("PYTHONHASHSEED") is None and __name__ == "__main__":
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from seams_data import archive_path
 from bcards import BuildConfig, build_cards  # noqa: E402
 
 DATA = ROOT / "data"
@@ -109,15 +110,15 @@ def observer2(cards, annotated, fields, maps, structures: Path, processes: int):
         for _, out in pool.imap_unordered(_work2, joblist):
             for S, lines, err in out:
                 results[S] = (lines, err)
-    extras2, cards20, fails = {}, {}, []
+    extras2, ppi_cards, fails = {}, {}, []
     for S in sorted(results):
         lines, err = results[S]
         if err is not None:
             fails.append((S, err))
             lines = []
         extras2[S] = lines
-        cards20[S] = annotated[S].rstrip("\n") + ("\n" + "\n".join(lines) if lines else "") + "\n"
-    return cards20, extras2, fails
+        ppi_cards[S] = annotated[S].rstrip("\n") + ("\n" + "\n".join(lines) if lines else "") + "\n"
+    return ppi_cards, extras2, fails
 
 
 def without_tie_list(card: str) -> str:
@@ -134,7 +135,7 @@ def without_tie_list(card: str) -> str:
 
 def compare(built: dict[str, str], name: str) -> tuple[int, int, int]:
     """Returns (cards built, cards that differ only in that partner list, cards that differ anywhere else)."""
-    shipped = json.load(gzip.open(DATA / "cards" / f"cards_{name}.json.gz", "rt"))
+    shipped = json.load(gzip.open(archive_path(DATA / "cards" / f"cards_{name}.json.gz"), "rt"))
     differing = sorted(k for k in built if shipped.get(k) != built[k])
     tie_only = [k for k in differing if k in shipped and without_tie_list(shipped[k]) == without_tie_list(built[k])]
     other = [k for k in differing if k not in set(tie_only)]
@@ -161,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     maps = json.load(open(args.out / "private" / "maps.json"))
     structures = args.out / "structures"
 
-    print("2/3 L20 annotations: first module")
+    print("2/3 seams_ppi annotations: first module")
     t1 = time.time()
     annotated, extras1, fails1, mism1 = observer1(cards, fields, maps, structures)
     print(f"    {len(annotated)} samples, {len(fails1)} failures, {mism1} wild-type-name mismatches ({time.time() - t1:.0f} s)")
@@ -170,21 +171,21 @@ def main(argv: list[str] | None = None) -> int:
         print("BUILD CHECK FAIL: incomplete first annotation block")
         return 1
 
-    print("3/3 observer 2: L20 cards")
+    print("3/3 observer 2: seams_ppi cards")
     t2 = time.time()
-    cards20, extras2, fails2 = observer2(cards, annotated, fields, maps, structures, args.processes)
-    print(f"    {len(cards20)} samples, {len(fails2)} failures ({time.time() - t2:.0f} s)")
+    ppi_cards, extras2, fails2 = observer2(cards, annotated, fields, maps, structures, args.processes)
+    print(f"    {len(ppi_cards)} samples, {len(fails2)} failures ({time.time() - t2:.0f} s)")
 
     (args.out / "private").mkdir(parents=True, exist_ok=True)
-    with (args.out / "cards_L20.json").open("w") as handle:
-        json.dump(cards20, handle)
+    with (args.out / "cards_seams_ppi.json").open("w") as handle:
+        json.dump(ppi_cards, handle)
     json.dump(extras1, open(args.out / "private" / "extras_obs1.json", "w"))
     json.dump(extras2, open(args.out / "private" / "extras_obs2.json", "w"))
     mean1 = sum(len(v) for v in extras1.values()) / max(len(extras1), 1)
     mean2 = sum(len(v) for v in extras2.values()) / max(len(extras2), 1)
-    print(f"mean annotation lines per L20 record: {mean1 + mean2:.2f}")
+    print(f"mean annotation lines per seams_ppi record: {mean1 + mean2:.2f}")
     print(f"written to {args.out}  ({time.time() - t0:.0f} s in total)\n\ncomparison with the shipped cards:")
-    bad = compare(cards20, "L20")[2] + len(fails1) + len(fails2) + mism1 + int(set(cards20) != set(cards))
+    bad = compare(ppi_cards, "seams_ppi")[2] + len(fails1) + len(fails2) + mism1 + int(set(ppi_cards) != set(cards))
     print("BUILD CHECK PASS" if not bad and not result.failures else "BUILD CHECK FAIL")
     return 0 if not bad and not result.failures else 1
 

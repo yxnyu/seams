@@ -1,4 +1,4 @@
-"""Check the L20 scores using the original manual average-rank routine.
+"""Check the seams_ppi scores using the original manual average-rank routine.
 Optional comparison tables use the same rows and cluster bootstrap draws.
 """
 import sys, collections

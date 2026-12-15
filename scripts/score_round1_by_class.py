@@ -1,4 +1,4 @@
-"""Exploratory L20 statistics by SKEMPI class. Bootstrap whole clusters within class.
+"""Exploratory seams_ppi statistics by SKEMPI class. Bootstrap whole clusters within class.
 Optional comparison tables are evaluated on the same cases.
 """
 import collections, csv, sys
@@ -26,7 +26,7 @@ print({k: len(v) for k, v in groups.items()})
 def stats(ids, name):
     y = np.array([Y[s] for s in ids])
     pred = np.array([ARMS[name][s] for s in ids])
-    reference = np.array([ARMS["L20"][s] for s in ids])
+    reference = np.array([ARMS["seams_ppi"][s] for s in ids])
     cl = np.array([CL[s] for s in ids])
     clusters = [np.where(cl == c)[0] for c in sorted(set(cl))]
     rng = np.random.default_rng(0)
@@ -36,13 +36,13 @@ def stats(ids, name):
         if y[ix].std() == 0 or pred[ix].std() == 0:
             continue
         value = pear(pred[ix], y[ix])
-        if name != "L20":
+        if name != "seams_ppi":
             if reference[ix].std() == 0:
                 continue
             value -= pear(reference[ix], y[ix])
         samples.append(value)
     lo, hi = np.percentile(samples, [2.5, 97.5]) if samples else (np.nan, np.nan)
-    label = "Pearson" if name == "L20" else "delta vs L20"
+    label = "Pearson" if name == "seams_ppi" else "delta vs seams_ppi"
     print(f"{name} n={len(ids)} clusters={len(clusters)} Pearson={pear(pred,y):.3f} "
           f"MAE={np.abs(pred-y).mean():.3f} {label} 95% CI [{lo:.3f}, {hi:.3f}]")
 
