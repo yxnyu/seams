@@ -4,7 +4,7 @@ These four CSV files contain 108 results. Of these, 107 come from the [v1 study]
 
 | File | Rows | What to look for |
 |---|---:|---|
-| [Figure 1](figure_1.csv) | 6 | Means over three calls, a reference measurement, L20 length and coordinate-token share, and an endpoint visit count |
+| [Figure 1](figure_1.csv) | 6 | Means over three calls, a reference measurement, SEAMS-PPI length and coordinate-token share, and an endpoint visit count |
 | [Figure 3](figure_3.csv) | 20 | Errors and correlations for 34 cycles, nine clusters and 77 comparisons |
 | [Figure 4](figure_4.csv) | 28 | Two-arm, three-arm and pairwise comparisons with different denominators |
 | [Figure 5](figure_5.csv) | 54 | Query and resource use, ranking quality, decision time, occupancy and coverage |
@@ -22,22 +22,22 @@ These four CSV files contain 108 results. Of these, 107 come from the [v1 study]
 | `source_id` | Key into [sources.csv](sources.csv). A plus sign joins multiple sources. |
 | `basis` | How the archive value was obtained, as defined below. |
 
-The 107 archive-backed rows agree with the reported values at the precision shown. The L20 token share comes from the manuscript and is listed separately below.
+The 107 archive-backed rows agree with the reported values at the precision shown. The SEAMS-PPI token share comes from the manuscript and is listed separately below.
 
 - **Recomputed** (70) uses arithmetic on archived records or counts. No model calls or simulations were repeated.
 - **Source table** (36) uses values from existing data tables, with unit conversion where needed.
-- **Reported summary** (1) gives the estimated mean length of an L20 record in Figure 1B. The A2 row count in the source index describes the original file before selection.
-- **Manuscript estimate** (1) gives the L20 share of coordinate tokens. The value comes from Figure 1B of the revised manuscript. The archive lacks the paired coordinate lengths needed for an independent calculation, so `archive_value` and `source_id` are empty for this row.
+- **Reported summary** (1) gives the estimated mean length of a SEAMS-PPI record in Figure 1B. The A2 row count in the source index describes the original file before selection.
+- **Manuscript estimate** (1) gives the SEAMS-PPI share of coordinate tokens. The value comes from Figure 1B of the revised manuscript. The archive lacks the paired coordinate lengths needed for an independent calculation, so `archive_value` and `source_id` are empty for this row.
 
 ## Comparison notes
 
-**Figure 1.** The two predictions in panel A each average three calls for the same example. The observed value appears once. Across 3,945 single substitutions, panel B reports an estimated mean of **748 tokens per L20 record**, or **0.45%** of the tokens in the PDB ATOM records of the two interacting chain groups. This comparison excludes the task instructions. Panel C reports a count from the example also discussed in Figure 5F.
+**Figure 1.** The two predictions in panel A each average three calls for the same example. The observed value appears once. Across 3,945 single substitutions, panel B reports an estimated mean of **748 tokens per SEAMS-PPI record**, or **0.45%** of the tokens in the PDB ATOM records of the two interacting chain groups. This comparison excludes the task instructions. Panel C reports a count from the example also discussed in Figure 5F.
 
-**Figure 3.** The rank calculation uses the original decimal responses. For the 34 records with three responses each, ranking their exact sums preserves the ties in their means. The resulting control Spearman correlation rounds to 0.336. Using the previously exported floating-point means can break ties. The total-error comparison and coupling-error comparison measure different outcomes.
+**Figure 3.** Panel D uses “listed” when either site appears in the other site’s reported contacts. A pair absent from the lists may still be in physical contact. The rank calculation uses the original decimal responses. For the 34 records with three responses each, ranking their exact sums preserves the ties in their means. The resulting control Spearman correlation rounds to 0.336. Using the previously exported floating-point means can break ties. The total-error comparison and coupling-error comparison measure different outcomes.
 
-**Figure 4.** Panels B and C use 2,150 records from 392 enzymes. Panel D uses 2,144 shared records from 391 enzymes and gives both weighting schemes. Panel E uses 854 distinguishable pairs from 136 enzymes. Predicted ties count separately from correct orderings.
+**Figure 4.** Panel C measures recall within each measured effect class. Panels B and C use 2,150 records from 392 enzymes. Panel D uses 2,144 shared records from 391 enzymes and gives both weighting schemes. Panel E uses 854 distinguishable pairs from 136 enzymes. Predicted ties count separately from correct orderings.
 
-**Figure 5.** Panel A uses the numerical-facts control for the single-variant comparison. The 117 paired cases and the 534 control calls have different scopes. Batch latency averages the 10 valid paired sessions within each of four complexes, then weights complexes equally. Panel B uses submitted list order and weights all five pools equally. The cost estimate for 80-candidate lists uses the study rates in Supplementary Table R5.4 and counts all attempts per valid list. Panels C and D report five pairs per interface and one pair per system, respectively. Panel E reports individual pairs and their means. Panel F uses one final observation per trajectory.
+**Figure 5.** The timing comparison uses ten candidates. Comparisons for 5, 10 and 20 candidates concern cost per valid list. Panel A uses the numerical-facts control for the single-variant comparison. The 117 paired cases and the 534 control calls have different scopes. Batch latency averages the 10 valid paired sessions within each of four complexes, then weights complexes equally. Panel B uses submitted list order and weights all five pools equally. The cost estimate for 80-candidate lists uses the study rates in Supplementary Table R5.4 and counts all attempts per valid list. Panels C and D report five pairs per interface and one pair per system, respectively. Panel E reports individual pairs and their means. Panel F uses one final observation per trajectory.
 
 ## Provenance and scope
 

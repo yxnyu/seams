@@ -2,6 +2,6 @@ panel,metric,group,n,sample_unit,paper_value,archive_value,unit,source_id,paper_
 1A,mean prediction,mutation only,3,calls,0.90,0.9,kcal/mol,A1,Fig. 1 caption,recomputed
 1A,mean prediction,SEAMS,3,calls,1.60,1.6,kcal/mol,A1,Fig. 1 caption,recomputed
 1A,observed value,reference,1,case,1.52,1.5236,kcal/mol,A1,Fig. 1 caption,source table
-1B,mean record length,L20,3945,records,748,748,tokens,A2,Fig. 1 caption,reported summary
-1B,share of coordinate tokens,L20,3945,records,0.45,,%,,Fig. 1B and caption,manuscript estimate
+1B,mean record length,SEAMS-PPI,3945,records,748,748,tokens,A2,Fig. 1 caption,reported summary
+1B,share of coordinate tokens,SEAMS-PPI,3945,records,0.45,,%,,Fig. 1B and caption,manuscript estimate
 1C,visits through round 2,selected endpoint,1,endpoint,65,65,visits,A3,Fig. 1 caption,source table

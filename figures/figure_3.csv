@@ -4,10 +4,10 @@ panel,metric,group,n,sample_unit,paper_value,archive_value,unit,source_id,paper_
 3B,total MAE,control,34,cycles,1.331,1.331307148,kcal/mol,B1,Results / Fig. 3,recomputed
 3B,total MAE,SEAMS,34,cycles,1.147,1.147021562,kcal/mol,B1,Results / Fig. 3,recomputed
 3C,lower MAE,SEAMS,9,clusters,8,8,clusters,B1,Results / Fig. 3,recomputed
-3D,total MAE,control / contact,11,cycles,1.71,1.707579722,kcal/mol,B1,Results / Fig. 3,recomputed
-3D,total MAE,control / separated,23,cycles,1.15,1.151350699,kcal/mol,B1,Results / Fig. 3,recomputed
-3D,total MAE,SEAMS / contact,11,cycles,1.47,1.474216687,kcal/mol,B1,Results / Fig. 3,recomputed
-3D,total MAE,SEAMS / separated,23,cycles,0.99,0.990536937,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,control / listed,11,cycles,1.71,1.707579722,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,control / not listed,23,cycles,1.15,1.151350699,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,SEAMS / listed,11,cycles,1.47,1.474216687,kcal/mol,B1,Results / Fig. 3,recomputed
+3D,total MAE,SEAMS / not listed,23,cycles,0.99,0.990536937,kcal/mol,B1,Results / Fig. 3,recomputed
 3E,Spearman rho,control,34,cycles,0.336,0.335529102,correlation,B1+B2+B3,Results / Fig. 3,recomputed
 3E,Pearson r,control,34,cycles,0.333,0.332645219,correlation,B1,Results / Fig. 3,recomputed
 3E,Spearman rho,SEAMS,34,cycles,0.605,0.604909184,correlation,B1+B2+B3,Results / Fig. 3,recomputed
