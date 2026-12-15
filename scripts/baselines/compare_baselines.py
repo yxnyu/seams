@@ -9,7 +9,7 @@ RULES FIXED BEFORE ANY CARD-vs-BASELINE NUMBER WAS LOOKED AT
  R3 same points= PRIMARY: variants present in all three baseline files (Flex ddG & FoldX & StaB-ddG).  SECONDARY: Flex & FoldX; FoldX alone; StaB alone.
  R4 metrics    = Spearman (primary), Pearson; pooled. Secondary: antibody-antigen subset; mean within-complex Spearman (complexes with >= 10 variants).
  R5 intervals  = bootstrap over whole 60 % clusters (2,000 reps, seed 0); paired differences use the SAME resample. No multiplicity correction.
- R6 arms       = L20 ('SEAMS' in the manuscript). One saved prediction per sample.
+ R6 arms       = seams_ppi ('SEAMS' in the manuscript). One saved prediction per sample.
  R7 'advantage'= the paired difference (arm - baseline) has a 95 % interval that excludes 0; otherwise 'tie'. No arm or baseline is tuned or re-run.
 usage: python scripts/baselines/compare_baselines.py
 """
@@ -39,7 +39,7 @@ def load(name):
     d = load_arm(name)
     return np.array([d[s] for s in ids])
 
-ARMS = {'L20': load('L20')}
+ARMS = {'seams_ppi': load('seams_ppi')}
 
 def baseline(path, name):
     out = {}
@@ -97,14 +97,14 @@ SF = np.where(have['FoldX'])[0]; SS = np.where(have['StaB-ddG'])[0]
 print('arms loaded from data/predictions | N =', N, '| coverage: Flex %d, FoldX %d, StaB %d | Flex&FoldX %d | all three %d' % (have['Flex ddG'].sum(), have['FoldX'].sum(), have['StaB-ddG'].sum(), len(S2), len(S3)))
 print('reference, all 3,945: ' + ' | '.join('%s Spearman %.3f' % (a, spear(v, y)) for a, v in ARMS.items()))
 
-report('PRIMARY: the variants all three baselines cover', S3, ['Flex ddG', 'FoldX', 'StaB-ddG', 'L20'], ['Flex ddG', 'FoldX', 'StaB-ddG'])
-report('SECONDARY 1: Flex ddG & FoldX cover', S2, ['Flex ddG', 'FoldX', 'L20'], ['Flex ddG', 'FoldX'])
-report('SECONDARY 2: FoldX covers', SF, ['FoldX', 'L20'], ['FoldX'])
-report('SECONDARY 3: StaB-ddG covers', SS, ['StaB-ddG', 'L20'], ['StaB-ddG'])
+report('PRIMARY: the variants all three baselines cover', S3, ['Flex ddG', 'FoldX', 'StaB-ddG', 'seams_ppi'], ['Flex ddG', 'FoldX', 'StaB-ddG'])
+report('SECONDARY 1: Flex ddG & FoldX cover', S2, ['Flex ddG', 'FoldX', 'seams_ppi'], ['Flex ddG', 'FoldX'])
+report('SECONDARY 2: FoldX covers', SF, ['FoldX', 'seams_ppi'], ['FoldX'])
+report('SECONDARY 3: StaB-ddG covers', SS, ['StaB-ddG', 'seams_ppi'], ['StaB-ddG'])
 ix_ab = np.array([i for i in S2 if ab[i]])
-report('SECONDARY 4: antibody-antigen, Flex & FoldX cover', ix_ab, ['Flex ddG', 'FoldX', 'L20'], ['Flex ddG', 'FoldX'])
+report('SECONDARY 4: antibody-antigen, Flex & FoldX cover', ix_ab, ['Flex ddG', 'FoldX', 'seams_ppi'], ['Flex ddG', 'FoldX'])
 ix_ab_f = np.array([i for i in SF if ab[i]])
-report('SECONDARY 5: antibody-antigen, FoldX covers', ix_ab_f, ['FoldX', 'L20'], ['FoldX'])
+report('SECONDARY 5: antibody-antigen, FoldX covers', ix_ab_f, ['FoldX', 'seams_ppi'], ['FoldX'])
 
 # within-complex ranking (complexes with >= 10 variants inside the Flex & FoldX set)
 cnt = collections.Counter(cx[S2]); big = sorted(c for c, n in cnt.items() if n >= 10)
@@ -115,7 +115,7 @@ def mean_rho(cs, v):
     return float(np.mean(vals))
 print('\n' + '=' * 100); print('SECONDARY 6: mean within-complex Spearman, complexes with >= 10 variants inside the Flex & FoldX set | %d complexes, %d variants, %d clusters' % (len(big), sum(cnt[c] for c in big), len(clusters)))
 rng = np.random.default_rng(0); boots = [rng.integers(0, len(clusters), len(clusters)) for _ in range(NB)]
-names6 = ['Flex ddG', 'FoldX', 'L20']; res6 = {m: [] for m in names6}
+names6 = ['Flex ddG', 'FoldX', 'seams_ppi']; res6 = {m: [] for m in names6}
 for b in boots:
     cs = [c for i in b for c in by_cl[clusters[i]]]
     for m in names6: res6[m].append(mean_rho(cs, METHODS[m]))
