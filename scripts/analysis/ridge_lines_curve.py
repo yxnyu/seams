@@ -1,4 +1,4 @@
-"""Exploratory grouped regression on the saved L20 feature blocks.
+"""Exploratory grouped regression on the saved seams_ppi feature blocks.
 Run only after freezing the records. Use --ablate to inspect feature contributions.
 """
 import collections, csv, gzip, json, re, sys
@@ -68,8 +68,8 @@ def main():
     bk = sorted(base[0]); k1 = sorted({k for o in o1 for k in o}); k2 = sorted({k for o in o2 for k in o})
     r1.log('features: base', len(bk), 'obs1', len(k1), 'obs2', len(k2), 'by obs2 item:', {i: sum(item2(k) == i for k in k2) for i in range(1, 8)})
     Xb = np.array([[b[k] for k in bk] for b in base]); X1 = np.array([[o.get(k, 0.0) for k in k1] for o in o1]); X2 = np.array([[o.get(k, 0.0) for k in k2] for o in o2])
-    r1.log("L20 mean annotation lines", np.mean([len(e1[s]) + len(e2[s]) for s in S]))
-    sets = {"L20": np.hstack([Xb, X1, X2])}
+    r1.log("seams_ppi mean annotation lines", np.mean([len(e1[s]) + len(e2[s]) for s in S]))
+    sets = {"seams_ppi": np.hstack([Xb, X1, X2])}
     cum = {}
     pairs = {}
     if "--ablate" in sys.argv:
@@ -77,7 +77,7 @@ def main():
                      "without second block": np.hstack([Xb, X1])})
         i2 = np.array([item2(k) for k in k2])
         cum = {f"second block through item {k}": np.hstack([Xb, X1, X2[:, i2 <= k]]) for k in sorted(set(i2))}
-        pairs = {f"L20 minus {nm}": ("L20", nm) for nm in sets if nm != "L20"}
+        pairs = {f"seams_ppi minus {nm}": ("seams_ppi", nm) for nm in sets if nm != "seams_ppi"}
     P = {}
     for nm, X in {**sets, **cum}.items():
         P[('ridge', nm)] = r1.oof(X, y, g, 'ridge'); r1.log('fitted ridge', nm)

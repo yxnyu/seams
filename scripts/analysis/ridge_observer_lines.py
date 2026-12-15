@@ -4,7 +4,7 @@ Parses the numbers on the common record body and in the observer's lines, then f
 leave-cluster-out cross-validation (a fold never splits a 60%-identity cluster).  Labels are used here, so this
 measures information content only.  It is not part of the blind design and nothing in it feeds back into the cards.
 
-By default the entry point reports the complete L20 feature set.
+By default the entry point reports the complete seams_ppi feature set.
 Use --ablate for the exploratory cumulative first-block analysis.
 
 Ridge strength is chosen once per feature set by grouped 5-fold CV on all samples (one scalar, same rule for every set);
