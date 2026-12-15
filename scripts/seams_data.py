@@ -67,7 +67,7 @@ def load_clusters() -> dict[str, str]:
 
 
 def load_rows() -> list[dict[str, str]]:
-    """The 3,945 benchmark rows, sorted by S_id, with the keys the analysis scripts use:
+    """Return the loaded benchmark rows sorted by S_id, with the following fields:
     S_id, sample_id, ddg_label (text), cluster_id_60pct. Predictions are loaded separately."""
     labels = {r["S_id"]: r["ddg_label"] for r in read_tsv(_need_labels())}
     rows = [
