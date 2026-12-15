@@ -1,0 +1,4 @@
+interface:
+  display_name: "seams"
+  short_description: "复现 SEAMS L20 文本、查看 SbCAD4 经典酶示例及 DNA 和 RNA 归档摘要"
+  default_prompt: "用 $seams 展示一条 L20 记录，并说明如何查看酶、DNA 和 RNA 案例。"
