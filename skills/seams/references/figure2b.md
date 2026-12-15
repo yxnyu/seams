@@ -1,22 +1,22 @@
 # 图 2B 的核对依据
 
-## L20 指什么
+## SEAMS-PPI 指什么
 
-L20 是遮蔽标识符的单点替换评测中，语言模型读取的 SEAMS 文本记录。图 1B 报告 3,945 条记录的估计平均长度为 748 tokens，占相互作用双方 PDB ATOM 坐标文本 token 数的 0.45%。该统计不含任务说明。图 2B 的抗体组统计只使用 551 条历史预测及实验值。
+SEAMS-PPI 是遮蔽标识符的单点替换评测中，语言模型读取的 SEAMS 文本记录。图 1B 报告 3,945 条记录的估计平均长度为 748 tokens，占相互作用双方 PDB ATOM 坐标文本 token 数的 0.45%。该统计不含任务说明。图 2B 的抗体组统计只使用 551 条历史预测及实验值。
 
 | 层次 | 可验证的事实 | 不能由此推出的结论 |
 |---|---|---|
 | 记录 | 若原项目提供冻结卡片，可核对解压后文件的 SHA-256 | 不证明已从初始材料重建了卡片 |
-| 预测 | 从原项目的 `data/predictions/L20.tsv` 读取历史分数并比对编号 | 不证明重新调用模型会得到相同数值 |
+| 预测 | 从原项目的 `data/predictions/seams_ppi.tsv` 读取历史分数并比对编号 | 不证明重新调用模型会得到相同数值 |
 | 统计 | 用实验值和预测值复算图 2B 中抗体组的合并相关系数 | 不能据此推及全文、全组或其他模型 |
 
 当前私有仓库提供两种格式的同一份案例表。计算只用 CSV。v1 数据包单独提供的分组、实验值和相关性汇总不足以恢复逐条预测。反过来，仅凭预测值也无法还原原模型的输入和推理过程。
 
 ## 分组与统计
 
-1. 参考 [v1 固定快照](https://github.com/yxnyu/seams/blob/6210b6af50ae4ca34805e2e4def8aeefda12abef/cases/SEAMS_antibody_cases.csv) 和《SEAMS》正文图 2B、补充表 R2.1 的抗体行。基准为 **551 条，ρ = 0.555**。详见[L20 方法和分组说明](https://github.com/yxnyu/seams/blob/main/docs/PROTOCOL.md)。
+1. 参考 [v1 固定快照](https://github.com/yxnyu/seams/blob/6210b6af50ae4ca34805e2e4def8aeefda12abef/cases/SEAMS_antibody_cases.csv) 和《SEAMS》正文图 2B、补充表 R2.1 的抗体行。基准为 **551 条，ρ = 0.555**。详见[SEAMS-PPI 方法和分组说明](https://github.com/yxnyu/seams/blob/main/docs/PROTOCOL.md)。
 2. 完整归档核对时，从 v1 数据包的 `R2/assays/benchmark_members_and_targets_3945.csv` 读取分组和实验值。以 `legacy_opaque_id` 对应预测表的 `S_id`，校验样本标识摘要。仅计入 `historical_AB_AG_pool = 1`。539 条单一分类与 12 条双重分类合计 551 条，每条权重相同。不以另一种方法的覆盖情况筛选。
-3. 使用 CSV 中的 `experimental_ddg_kcal_mol` 与 `seams_l20_ddg_kcal_mol`，保持原有符号与精度。绝对误差列仅用于检查。原始预测只有 37 个不同数值，存在大量并列。举例来说，第 2、3、4 名并列都赋秩 3，下一名为 5。
+3. 使用 CSV 中的 `experimental_ddg_kcal_mol` 与 `seams_ppi_ddg_kcal_mol`，保持原有符号与精度。绝对误差列仅用于检查。原始预测只有 37 个不同数值，存在大量并列。举例来说，第 2、3、4 名并列都赋秩 3，下一名为 5。
 4. 先对两列分别求平均秩，再对两列秩求 Pearson 相关。按全部 551 条合并计算，仅最终结果四舍五入至三位小数。不要使用无并列值时的简化公式，也不要用每个复合物各自的相关系数取平均。原始数值的 Pearson r 与秩相关衡量不同的量。
 
 ## 核验边界
