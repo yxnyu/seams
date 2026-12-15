@@ -97,7 +97,7 @@ def nucleic(z):
 
 def compact(key, result):
     polymer, label = SYSTEMS[key]
-    text = [f"SEAMS  /  {polymer}  /  {key}  /  {label}", "Derived summary  ·  v1 archive"]
+    text = [f"SEAMS-{polymer}  /  {key}  /  {label}", "Derived summary  ·  v1 archive"]
     if "1B" in result:
         r = result["1B"]
         text.extend([f"Fig. 1B   {r['total']} atom pairs  |  {r['nucleotides']} nucleotides",
@@ -117,6 +117,8 @@ def process(args, z):
     sample, data = payload["enzyme"], payload["nucleic"]
     require(len(sample) == 3, "SbCAD4 示例数量有误")
     key = args.item.strip().upper()
+    if key.startswith(("SEAMS-", "SEAMS_")):
+        key = key[6:]
     if key == "VERIFY":
         require(z is not None, "核对原归档时需要 --archive")
         require(examples(z) == sample and nucleic(z) == data, "归档与随包记录不一致")
@@ -133,7 +135,7 @@ def process(args, z):
     elif re.fullmatch(r"CENZ-[A-F0-9]{20}", key):
         code = "CENZ-" + key[5:].lower()
     else:
-        raise ValueError("请输入 enzyme、CENZ 编号、DNA、RNA 或已收录的核酸编号")
+        raise ValueError("请输入 SEAMS-Enzyme、CENZ 编号、SEAMS-DNA、SEAMS-RNA 或已收录的核酸编号")
     require(code in sample, "酶仅保留图 1C 的三个 SbCAD4 示例。请选 enzyme-1、enzyme-2 或 enzyme-3。")
     if z is not None:
         require(examples(z) == sample, "SbCAD4 归档示例与随包记录不一致")
@@ -142,7 +144,7 @@ def process(args, z):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    p.add_argument("item", help="enzyme, enzyme-1 to enzyme-3, SbCAD4 CENZ ID, DNA, RNA, 1DNH, 1YTB, 8D28 or verify")
+    p.add_argument("item", help="seams_enzyme, seams_enzyme-1 to seams_enzyme-3, SbCAD4 CENZ ID, seams_dna, seams_rna, 1DNH, 1YTB, 8D28 or verify")
     p.add_argument("--archive", type=Path, help="Original SEAMS_772006v1_Data.zip")
     p.add_argument("--out", type=Path, help="Write a new UTF-8 text file")
     args = p.parse_args()
