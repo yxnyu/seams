@@ -1,7 +1,7 @@
-"""Regenerate the tester task files from the archived L20 cards and check them against the study.
+"""Regenerate the tester task files from the archived seams_ppi cards and check them against the study.
 
 The check runs scripts/tester/make_tasks.py in a temporary folder and verifies
-  1. the 40 L20 batches match their entries in data/expected/batches.json, and
+  1. the 40 seams_ppi batches match their entries in data/expected/batches.json, and
   2. every task file is byte-identical to the one the testers read (sha256 in data/expected/task_files.sha256, computed after
      replacing the run-folder path inside the header line by <RUN_DIR>).
 
@@ -19,9 +19,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
+from seams_data import DATA, V1_PPI_STEM, archive_path
 # variant, card set, id list, shuffle seed (batch size 100 -> 99 samples per batch)
-ARMS = [("L20", "L20", "ids_all_3945.json", "L20seed")]
+ARMS = [(V1_PPI_STEM, "seams_ppi", "ids_all_3945.json", V1_PPI_STEM + "seed")]
 
 
 def normalised(text: str) -> str:
@@ -30,15 +31,15 @@ def normalised(text: str) -> str:
 
 def main() -> int:
     want_batches = json.load(open(DATA / "expected" / "batches.json"))
-    want_batches = {k: v for k, v in want_batches.items() if k.startswith("L20_b")}
+    want_batches = {k: v for k, v in want_batches.items() if k.startswith(V1_PPI_STEM + "_b")}
     if len(want_batches) != 40:
-        raise SystemExit("Expected 40 L20 batches in the original manifest")
+        raise SystemExit("Expected 40 seams_ppi batches in the original manifest")
     want_sha = dict(line.split()[::-1] for line in (DATA / "expected" / "task_files.sha256").read_text().splitlines() if line.strip())
     bad_batches = bad_files = checked = 0
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, SEAMS_RUN_DIR=tmp)
         for variant, cards, ids, seed in ARMS:
-            subprocess.run([sys.executable, str(ROOT / "scripts" / "tester" / "make_tasks.py"), variant, str(DATA / "cards" / f"cards_{cards}.json.gz"),
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "tester" / "make_tasks.py"), variant, str(archive_path(DATA / "cards" / f"cards_{cards}.json.gz")),
                             str(DATA / ids), "100", seed], check=True, env=env, capture_output=True)
         made = json.load(open(Path(tmp) / "expected.json"))
         bad_batches = sum(made.get(k) != v for k, v in want_batches.items()) + len(set(made) - set(want_batches))

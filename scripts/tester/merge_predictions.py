@@ -1,6 +1,6 @@
 """Merge the per-batch prediction files written by submit.py into one table per arm (the format of data/predictions/*.tsv).
 
-usage: python scripts/tester/merge_predictions.py --preds-dir runs/exp/preds --prefix L20 --out data/predictions/L20.tsv
+usage: python scripts/tester/merge_predictions.py --preds-dir runs/exp/preds --prefix seams_ppi --out data/predictions/seams_ppi.tsv
   --prefix picks the files  pred__<prefix>_b*.tsv.
 """
 import argparse, csv, glob, sys
