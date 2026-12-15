@@ -1,11 +1,5 @@
-"""Agent-free check over all four arms' information content (label-using, exploratory).
-
-Run only after the L20 cards are frozen (sha256 in data/cards/SHA256SUMS_uncompressed); it changes no arm.
-Feature sets, nested the way the arms are:
-  base | + observer-1 items 1-3 (L5) | + observer-1 items 1-8 (L10) | + observer-2 lines (L20) | base + observer-2 only
-plus a cumulative ridge curve over observer-2's ranked items.  Leave-cluster-out, 5 folds; same models and rules as ridge_observer_lines.py.
-
-usage: OMP_NUM_THREADS=2 python scripts/analysis/ridge_lines_curve.py        (needs scikit-learn, see requirements-extra.txt)
+"""Exploratory grouped regression on the saved L20 feature blocks.
+Run only after freezing the records. Use --ablate to inspect feature contributions.
 """
 import collections, csv, gzip, json, re, sys
 from pathlib import Path
@@ -74,28 +68,31 @@ def main():
     bk = sorted(base[0]); k1 = sorted({k for o in o1 for k in o}); k2 = sorted({k for o in o2 for k in o})
     r1.log('features: base', len(bk), 'obs1', len(k1), 'obs2', len(k2), 'by obs2 item:', {i: sum(item2(k) == i for k in k2) for i in range(1, 8)})
     Xb = np.array([[b[k] for k in bk] for b in base]); X1 = np.array([[o.get(k, 0.0) for k in k1] for o in o1]); X2 = np.array([[o.get(k, 0.0) for k in k2] for o in o2])
-    i1 = np.array([r1.item_of_key(k) for k in k1]); i2 = np.array([item2(k) for k in k2])
-    lines1 = np.array([sum(r1.item_of_line(l) <= 3 and r1.item_of_line(l) > 0 for l in e1[s]) for s in S]); n2 = np.array([len(e2[s]) for s in S])
-    r1.log(f'lines per card: L5 {lines1.mean():.2f}; L10 {np.mean([len(e1[s]) for s in S]):.2f}; L20 {np.mean([len(e1[s]) for s in S]) + n2.mean():.2f} (observer 2 adds {n2.mean():.2f})')
-    sets = {'base': Xb, 'L5 (+obs1 items 1-3)': np.hstack([Xb, X1[:, (i1 <= 3) & (i1 > 0)]]), 'L10 (+obs1 all)': np.hstack([Xb, X1]),
-            'L20 (+obs1 all +obs2)': np.hstack([Xb, X1, X2]), 'base + obs2 only': np.hstack([Xb, X2])}
-    cum = {f'L10 + obs2 items 1-{k}': np.hstack([Xb, X1, X2[:, i2 <= k]]) for k in range(1, 8)}
+    r1.log("L20 mean annotation lines", np.mean([len(e1[s]) + len(e2[s]) for s in S]))
+    sets = {"L20": np.hstack([Xb, X1, X2])}
+    cum = {}
+    pairs = {}
+    if "--ablate" in sys.argv:
+        sets.update({"body": Xb, "without first block": np.hstack([Xb, X2]),
+                     "without second block": np.hstack([Xb, X1])})
+        i2 = np.array([item2(k) for k in k2])
+        cum = {f"second block through item {k}": np.hstack([Xb, X1, X2[:, i2 <= k]]) for k in sorted(set(i2))}
+        pairs = {f"L20 minus {nm}": ("L20", nm) for nm in sets if nm != "L20"}
     P = {}
     for nm, X in {**sets, **cum}.items():
         P[('ridge', nm)] = r1.oof(X, y, g, 'ridge'); r1.log('fitted ridge', nm)
-    print('\n--- ridge Pearson (all 3,945) by feature set / cumulative observer-2 items:')
+    print('\n--- ridge Pearson (all 3,945) by feature set:')
     for nm in list(sets) + list(cum): print(f'   {nm:26s} {r1.pear(P[("ridge", nm)], y):.3f}')
     for nm in sets: P[('hgb', nm)] = r1.oof(sets[nm], y, g, 'hgb'); r1.log('fitted hgb', nm)
-    b1000 = set(json.load(open(DATA / 'ids_B1000.json')))
-    ix_sets = {'ALL 3,945 samples': np.arange(len(S)), 'the 1,000 control samples': np.array([i for i, s in enumerate(S) if s in b1000])}
-    pairs = {'L5 - base': ('L5 (+obs1 items 1-3)', 'base'), 'L10 - base': ('L10 (+obs1 all)', 'base'), 'L20 - base': ('L20 (+obs1 all +obs2)', 'base'),
-             'L20 - L10': ('L20 (+obs1 all +obs2)', 'L10 (+obs1 all)'), 'L10 - L5': ('L10 (+obs1 all)', 'L5 (+obs1 items 1-3)'), 'obs2-only - base': ('base + obs2 only', 'base')}
+    ix_sets = {"All samples": np.arange(len(S))}
     for model in ('ridge', 'hgb'):
         for label, ix in ix_sets.items():
             print(f'\n===== {model} | {label}: n={len(ix)}, clusters={len(set(g[ix]))}')
             for nm in sets:
                 p = P[(model, nm)][ix]
                 print(f'   {nm:24s} Pearson {r1.pear(p, y[ix]):.3f}  Spearman {spearmanr(p, y[ix])[0]:.3f}  MAE {np.abs(p - y[ix]).mean():.2f}')
+            if not pairs:
+                continue
             fns = {k: (lambda s, a=a, b=b: r1.pear(P[(model, a)][s], y[s]) - r1.pear(P[(model, b)][s], y[s])) for k, (a, b) in pairs.items()}
             ci = r1.boot(ix, g, fns)
             for k, (a, b) in pairs.items():

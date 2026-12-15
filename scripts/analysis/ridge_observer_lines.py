@@ -1,11 +1,11 @@
 """Agent-free check: do the observer's numbers carry signal beyond the base card?
 
-Parses the numbers on the base (B) card and in the observer's lines, then fits ridge and gradient boosting with
+Parses the numbers on the common record body and in the observer's lines, then fits ridge and gradient boosting with
 leave-cluster-out cross-validation (a fold never splits a 60%-identity cluster).  Labels are used here, so this
 measures information content only.  It is not part of the blind design and nothing in it feeds back into the cards.
 
-Feature sets are nested in the observer's own ranking:
-  base  ->  + items 1-3 (deleted atoms, specific bonds, rotamer fit; 2-5 lines)  ->  + items 1-8 (all lines D adds)
+By default the entry point reports the complete L20 feature set.
+Use --ablate for the exploratory cumulative first-block analysis.
 
 Ridge strength is chosen once per feature set by grouped 5-fold CV on all samples (one scalar, same rule for every set);
 the reported predictions are out-of-fold from a 5-fold grouped split.
@@ -251,7 +251,7 @@ def main() -> None:
     sets = {"base": Xb}
     for k in range(1, 9):
         sets[f"+items 1-{k}"] = np.hstack([Xb, Xo[:, item <= k]])
-    ix_sets = {"ALL 3,945 samples": np.arange(len(S)), "the 1,000 control samples (same as B/D)": np.array([i for i, s in enumerate(S) if s in b1000])}
+    ix_sets = {"ALL 3,945 samples": np.arange(len(S)), "the 1,000 control samples": np.array([i for i, s in enumerate(S) if s in b1000])}
     P: dict = {}
     for nm in sets:
         P[("ridge", nm)] = oof(sets[nm], y, g, "ridge")
@@ -268,4 +268,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if "--ablate" in sys.argv:
+        sys.exit(main())
+    from ridge_lines_curve import main as score_full_record
+    sys.exit(score_full_record())
