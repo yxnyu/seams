@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL, REPRODUCED = ROOT / "results" / "original", ROOT / "results" / "reproduced"
 
 CHECKS = [
-    "score_blind_output.txt",            # round 1: original card vs the blind-design card (+ the 1,000-sample control)
-    "score_blind_by_class_output.txt",   # round 1 by SKEMPI class (exploratory)
-    "score_lines_output.txt",            # round 2: B, L5, L10, L20 (pre-registered contrasts)
-    "score_lines_extra_output.txt",      # round 2, exploratory: averaging, by class, B halves
+    "score_blind_output.txt",            # L20 scoring report
+    "score_blind_by_class_output.txt",   # L20 by SKEMPI class (exploratory)
+    "score_lines_output.txt",            # L20 cluster bootstrap
+    "score_lines_extra_output.txt",      # exploratory summaries
     "inspect_baselines_output.txt",      # structure and coverage of the four StaB-ddG files
     "check_sign_output.txt",             # sign convention of the baseline files
     "overlap_audit_output.txt",          # why the common set is small
@@ -52,6 +52,9 @@ def compare(name: str) -> tuple[str, int]:
     old, new = ORIGINAL / name, REPRODUCED / name
     if not new.is_file():
         return "not run", 0
+    if not old.is_file():
+        print(f"  {name}: missing matching reference {old}")
+        return "MISMATCH", 1
     a = [l for l in old.read_text().splitlines() if not SKIP.match(l)]
     b = [l for l in new.read_text().splitlines() if not SKIP.match(l)]
     bad = [(i, x, y) for i, (x, y) in enumerate(zip(a, b), 1) if not same(x, y)]

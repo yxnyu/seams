@@ -14,7 +14,7 @@ DATA = ROOT / "data"
 EXT = ROOT / "external"          # downloaded / derived locally, git-ignored
 RESULTS = ROOT / "results"
 SRC = ROOT / "src"
-ARM_NAMES = ("O", "B", "L5", "L10", "L20")
+ARM_NAMES = ("L20",)
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -24,7 +24,7 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def load_arm_text(name: str) -> dict[str, str]:
-    """{S_id: prediction exactly as stored (text)} for one arm: O, B, L5, L10 or L20."""
+    """{S_id: prediction exactly as stored (text)} for a saved prediction table."""
     return {r["S_id"]: r["pred_ddg"] for r in read_tsv(DATA / "predictions" / f"{name}.tsv")}
 
 
@@ -55,18 +55,34 @@ def load_clusters() -> dict[str, str]:
 
 def load_rows() -> list[dict[str, str]]:
     """The 3,945 benchmark rows, sorted by S_id, with the keys the analysis scripts use:
-    S_id, sample_id, ddg_label (text), cluster_id_60pct, claude_card_masked_v2_pred (the original-run arm O)."""
+    S_id, sample_id, ddg_label (text), cluster_id_60pct. Predictions are loaded separately."""
     labels = {r["S_id"]: r["ddg_label"] for r in read_tsv(_need_labels())}
-    original_arm = load_arm_text("O")
     rows = [
         {
             "S_id": r["S_id"],
             "sample_id": r["sample_id"],
             "ddg_label": labels[r["S_id"]],
             "cluster_id_60pct": r["cluster_id_60pct"],
-            "claude_card_masked_v2_pred": original_arm[r["S_id"]],
         }
         for r in read_tsv(DATA / "clusters_60pct.tsv")
     ]
     rows.sort(key=lambda r: r["S_id"])
     return rows
+
+def scoring_options(description, default_boot):
+    """Allow optional comparison tables without requiring them for L20."""
+    import argparse
+    import re
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--boot", type=int, default=default_boot)
+    parser.add_argument("--compare", action="append", default=[], metavar="NAME",
+                        help="Also score data/predictions/NAME.tsv (repeatable)")
+    args = parser.parse_args()
+    names = list(ARM_NAMES)
+    for name in args.compare:
+        if not re.fullmatch(r"[A-Za-z0-9_]+", name) or name in names:
+            parser.error("Use distinct alphanumeric table names with optional underscores")
+        names.append(name)
+    if args.boot < 1:
+        parser.error("--boot must be positive")
+    return names, args.boot

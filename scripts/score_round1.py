@@ -1,16 +1,13 @@
-"""Score the blind-design arms once. Cluster bootstrap over the 60%-identity clusters (same protocol as the earlier re-test).
-
-arms: O = the original run (all 3,945); B = new base card only (the 1,000-sample control);
-      D = new base card + observer-1 lines (all 3,945; called L10 elsewhere in this repository).
-usage: python scripts/score_round1.py [--boot 2000]
+"""Check the L20 scores using the original manual average-rank routine.
+Optional comparison tables use the same rows and cluster bootstrap draws.
 """
-import sys, json, collections
+import sys, collections
 from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from seams_data import DATA, load_arm, load_rows  # noqa: E402
-NB = int(sys.argv[sys.argv.index('--boot') + 1]) if '--boot' in sys.argv else 2000
+from seams_data import load_arm, load_rows, scoring_options
+names, NB = scoring_options(__doc__, 2000)
 
 def rank(a):
     a = np.asarray(a, float); o = a.argsort(kind='mergesort'); r = np.empty(len(a)); r[o] = np.arange(len(a))
@@ -24,15 +21,9 @@ def spear(a, b): return pear(rank(a), rank(b))
 
 rows = load_rows()
 Y = {r['S_id']: float(r['ddg_label']) for r in rows}; CL = {r['S_id']: r['cluster_id_60pct'] for r in rows}
-O = {r['S_id']: float(r['claude_card_masked_v2_pred']) for r in rows}
-def load(prefix):
-    d = load_arm({'B': 'B', 'D': 'L10'}[prefix])
-    if prefix == 'B':                       # the round-1 control was the 1,000 samples listed in ids_B1000.json
-        keep = set(json.load(open(DATA / 'ids_B1000.json')))
-        d = {s: v for s, v in d.items() if s in keep}
-    return d
-ARMS = {'O': O, 'B': load('B'), 'D': load('D')}
-print({k: len(v) for k, v in ARMS.items()})
+ARMS = {name: load_arm(name) for name in names}
+if any(set(values) != set(Y) for values in ARMS.values()):
+    raise SystemExit("Prediction identifiers differ from the study roster")
 
 def boot(ids, fns, nb=NB, seed=0):
     cl = np.array([CL[s] for s in ids]); uc = sorted(set(cl)); idxs = [np.where(cl == c)[0] for c in uc]
@@ -64,13 +55,7 @@ def report(ids, name, arms, ref):
         flag = lambda t: ' *' if (ci[(k, t)][0] > 0 or ci[(k, t)][1] < 0) else ''
         print('  %-6s dPearson %+.3f [%+.3f, %+.3f]%s   dSpearman %+.3f [%+.3f, %+.3f]%s   dMAE %+.3f [%+.3f, %+.3f]%s' % (
             k, full[(k, 'P')], *ci[(k, 'P')], flag('P'), full[(k, 'S')], *ci[(k, 'S')], flag('S'), full[(k, 'M')], *ci[(k, 'M')], flag('M')))
-    print('  prediction agreement: ' + '  '.join(f'r({a},{b})={pear(P[a], P[b]):.2f}' for i, a in enumerate(arms) for b in arms[i + 1:]))
+    if len(arms) > 1:
+        print('  prediction agreement: ' + '  '.join(f'r({a},{b})={pear(P[a], P[b]):.2f}' for i, a in enumerate(arms) for b in arms[i + 1:]))
 
-allids = sorted(Y)
-if len(ARMS['D']) >= 3900:
-    report(allids, 'PRIMARY: all samples, D vs original run', ['O', 'D'], 'O')
-bs = sorted(s for s in ARMS['B'] if s in ARMS['O'])
-if len(bs) >= 900:
-    arms = ['O', 'B'] + (['D'] if all(s in ARMS['D'] for s in bs) else [])
-    report(bs, 'CONTROL SUBSET (the 1,000 base-card samples)', arms, 'B')
-    report(bs, 'CONTROL SUBSET vs the original run', arms, 'O')
+report(sorted(Y), "all samples", names, names[0])
