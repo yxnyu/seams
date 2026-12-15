@@ -1,10 +1,10 @@
-# Figure data for SEAMS v1
+# Figure data for SEAMS
 
-These four CSV files contain 110 numerical results checked against the main text, captions or Table 1 of the [v1 manuscript](https://doi.org/10.64898/2026.12.07.772006). Each row is a statistic. Figure 2 has a separate [551-row antibody table](../cases/SEAMS_antibody_cases.csv) and [workbook](../cases/SEAMS_antibody_cases.xlsx).
+These four CSV files contain 108 results. Of these, 107 come from the [v1 study](https://doi.org/10.64898/2026.12.07.772006) and one is the coordinate-token share reported in the revised Figure 1B. Each row is a statistic. Figure 2 has a separate [551-row antibody table](../cases/SEAMS_antibody_cases.csv) and [workbook](../cases/SEAMS_antibody_cases.xlsx).
 
 | File | Rows | What to look for |
 |---|---:|---|
-| [Figure 1](figure_1.csv) | 8 | Means over three calls, a reference measurement, four mean token counts and an endpoint visit count |
+| [Figure 1](figure_1.csv) | 6 | Means over three calls, a reference measurement, L20 length and coordinate-token share, and an endpoint visit count |
 | [Figure 3](figure_3.csv) | 20 | Errors and correlations for 34 cycles, nine clusters and 77 comparisons |
 | [Figure 4](figure_4.csv) | 28 | Two-arm, three-arm and pairwise comparisons with different denominators |
 | [Figure 5](figure_5.csv) | 54 | Query and resource use, ranking quality, decision time, occupancy and coverage |
@@ -22,15 +22,16 @@ These four CSV files contain 110 numerical results checked against the main text
 | `source_id` | Key into [sources.csv](sources.csv). A plus sign joins multiple sources. |
 | `basis` | How the archive value was obtained, as defined below. |
 
-All 110 values round to the published numbers at the paper's displayed precision. This check covers the selected results. It does not establish that every experiment can be rerun from this repository.
+The 107 archive-backed rows agree with the reported values at the precision shown. The L20 token share comes from the manuscript and is listed separately below.
 
 - **Recomputed** (70) uses arithmetic on archived records or counts. No model calls or simulations were repeated.
 - **Source table** (36) uses values from existing data tables, with unit conversion where needed.
-- **Reported summary** (4) identifies the four mean token counts in Figure 1B. The archive supplies the means without a complete set of individual counts.
+- **Reported summary** (1) gives the estimated mean length of an L20 record in Figure 1B. The A2 row count in the source index describes the original file before selection.
+- **Manuscript estimate** (1) gives the L20 share of coordinate tokens. The value comes from Figure 1B of the revised manuscript. The archive lacks the paired coordinate lengths needed for an independent calculation, so `archive_value` and `source_id` are empty for this row.
 
 ## Comparison notes
 
-**Figure 1.** The two predictions in panel A each average three calls for the same example. The observed value appears once. Panel B gives four aggregate lengths across 3,945 records. Panel C reports a count from the example also discussed in Figure 5F.
+**Figure 1.** The two predictions in panel A each average three calls for the same example. The observed value appears once. Across 3,945 single substitutions, panel B reports an estimated mean of **748 tokens per L20 record**, or **0.45%** of the tokens in the PDB ATOM records of the two interacting chain groups. This comparison excludes the task instructions. Panel C reports a count from the example also discussed in Figure 5F.
 
 **Figure 3.** The rank calculation uses the original decimal responses. For the 34 records with three responses each, ranking their exact sums preserves the ties in their means. The resulting control Spearman correlation rounds to 0.336. Using the previously exported floating-point means can break ties. The total-error comparison and coupling-error comparison measure different outcomes.
 
@@ -45,4 +46,4 @@ All 110 values round to the published numbers at the paper's displayed precision
 Archive name `SEAMS_772006v1_Data.zip`  
 Archive SHA-256 `9435b3afac0e1b8110fdea05f9992df697776766b1af0f8b38d5f9eaa5362513`
 
-The source index is a record of provenance. This directory contains no individual model replies, structures, raw trajectories or unverified estimates. The [original study documentation](../docs/DATA.md) describes additional material used in the full study. Third-party source materials retain their original terms.
+The source index is a record of provenance. This directory contains no individual model replies, structures, raw trajectories or raw model inputs. The [original study documentation](../docs/DATA.md) describes additional material used in the full study. Third-party source materials retain their original terms.
