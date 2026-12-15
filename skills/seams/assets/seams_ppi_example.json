@@ -1,0 +1,22 @@
+{
+  "id": "S00004",
+  "body": "INTERFACE CARD  CPX-BF31BC  M|U\ninterface     : 1623 A^2 buried, 51 residues\n\nQUERY SITE    : ASN M490 -> A\nrole          : CORE   [core|rim|support|interior|surface]\nburial        : 44% exposed unbound -> 20% in complex\ncontribution  : 47 A^2 of 1623 A^2 interface (2.9%)\ncontacts      : 8 residues in contact (heavy atoms < 5 A) -- 3 across the interface, 5 same side\nsubstitution  : N->A  dVolume -26 A^3, dHydrophobicity +5.3, dCharge +0.0\n\nCONTACTS (nearest first, * = across the interface)\n    ASP M488   hydrogen_bond  3.0 A   28 atom-contacts\n    TRP M486   hydrogen_bond  3.0 A   27 atom-contacts\n  * GLN U499   hydrogen_bond  3.0 A   22 atom-contacts\n    ILE M485   van_der_Waals  3.5 A   11 atom-contacts\n  * ARG U341   van_der_Waals  3.5 A   14 atom-contacts\n    MET M484   van_der_Waals  4.0 A    3 atom-contacts\n  * TYR U337   van_der_Waals  4.5 A    1 atom-contacts\n    ASP M492   van_der_Waals  4.5 A    2 atom-contacts\n",
+  "first": [
+    "atoms deleted by ASN->ALA: CG,OD1,ND2; partner heavy atoms <4.5A of them: 10 (of 11 touching wt residue); 6 partner atoms lose ALL contact with the site (void at interface)",
+    "wt bonds ACROSS interface (H-bond<=3.5A, salt bridge<=4A, cation-pi<=6A, ring stack<=6.5A; bb/sc=backbone/side-chain atom): H-bond ND2(sc)-GLN U499 OE1 3.2A [LOST]",
+    "wt polar bonds to own chain: H-bond ND2(sc)-ASP M488 OD2 2.8A [LOST]; H-bond O(bb)-TRP M486 N 2.9A (+1 more)",
+    "backbone: phi -75 psi 149 (beta region); strand (backbone paired with own chain)",
+    "charged D/E/K/R groups <10A of wt side-chain centre: partner net +1 [ARG U341(+1) 3.9A]; own chain net -1 (3 groups)",
+    "heavy atoms <4.5A of wt side chain: partner 6 C/S + 5 N/O; own chain 2 C/S + 2 N/O (polar 47%)",
+    "own-chain neighbours of the site that also touch the partner (partner atoms <4.5A): TRP M486 (15), ASP M488 (13)",
+    "distance from interface centre: 0.89 of interface radius (0=centre, 1=edge; radius 13A) | B-factors refined per residue group: flexibility not assessable"
+  ],
+  "second": [
+    "side-chain area buried by partner (SASA alone minus in complex; mutant = best fixed-backbone model): wt ASN C/S 16 + N/O 32 A^2; mutant ALA C/S 28 + N/O 0 A^2; change C/S +12, N/O -32 A^2",
+    "side-chain N/O atoms: SASA alone->complex, nHb = H-bond partners <=3.5A (BURIED-UNPAIRED = <2 A^2 and 0 partners): wt OD1 46->30 A^2 0Hb; ND2 23->6 A^2 3Hb | mutant none",
+    "crowding: 125 heavy atoms <10A of side-chain centre (63 of them partner), 62 with partner removed; more than 15% of the 47 interface residues (<5A of other chain)",
+    "empty water-sized spots <5A of wt side chain (>=3.0A from all heavy atoms; waters were removed from file): 0 fully enclosed (all 60 rays hit protein within 10A), 0 of them lined by both chains; 0 partly enclosed (90-99% of rays)",
+    "net formal charge (K,R +1; D,E -1; His, termini 0): site chain M whole +3, interface patch (residues <8A of partner) +1; partner U whole +0, patch +1",
+    "model completeness <8A of site (*=partner): truncated side chains none; occupancy-0 atoms in none; chain breaks within 6 residues of site: none"
+  ]
+}

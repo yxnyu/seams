@@ -1,4 +1,4 @@
-﻿S_id,panel_E_variant_id,experimental_ddg_kcal_mol,seams_l20_ddg_kcal_mol,l20_abs_error_kcal_mol,group
+﻿S_id,panel_E_variant_id,experimental_ddg_kcal_mol,seams_ppi_ddg_kcal_mol,seams_ppi_abs_error_kcal_mol,group
 S00004,E0826,1.1624,0.8,0.3624,AB/AG
 S00007,E3388,0.8558,0.0,0.8558,AB/AG
 S00008,E1160,3.7139,1.5,2.2139,AB/AG
