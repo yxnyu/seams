@@ -1,6 +1,39 @@
 # SEAMS
 
-[Study overview](figures/README.md) · [Source index](figures/sources.csv) · [Antibody cases](cases/SEAMS_antibody_cases.csv)
+[Codex skill](#codex-skill) · [Study overview](figures/README.md) · [Source index](figures/sources.csv) · [Antibody cases](cases/SEAMS_antibody_cases.csv)
+
+## Codex skill
+
+The `$seams` skill reads archived records and checks the Figure 2B antibody result offline. It uses Python 3.9 or later and the standard library. The scripts make no model calls and do not generate predictions for new structures.
+
+### Install and try it
+
+1. Open [seams.zip](skills/seams.zip), select **Download raw file** and extract it. If you already have this repository, use [skills/seams/](skills/seams/) directly.
+2. Copy the entire `seams` folder into `~/.codex/skills/` (or `$CODEX_HOME/skills/` if configured). Check that `seams/SKILL.md` sits directly inside the skills directory. Keep `agents/`, `assets/`, `references/` and `scripts/` together.
+3. Open a new Codex conversation and enter `$seams 复现图 2B 的抗体组结果`. Expect **551 cases** and **Spearman ρ = 0.555** using the saved L20 predictions.
+
+| Example prompt | What you get |
+|---|---|
+| `$seams 导出随包示例 S00004 的 L20 文本` | One verified text record. `E0826` is the same case. |
+| `$seams 展示酶示例 2` | The second of three archived SbCAD4 cards from Figure 1C. Choose 1, 2 or 3. |
+| `$seams 展示 DNA` | Summaries for 1DNH (Figure 1B) and 1YTB (Figure 5D). |
+| `$seams 展示 RNA 8D28` | A summary of 8D28 from Figures 1B and 5D. |
+
+The bundle includes all 551 rows for scoring and **one** complete L20 text example. Reconstructing the other texts requires the original local `seams-skempi` project. The DNA and RNA views summarize archived tables. See the [record sources](skills/seams/references/records.md) and [Figure 2B methods](skills/seams/references/figure2b.md) for details.
+
+### Run without Codex
+
+From the repository root, run any of these commands. The first checks the repository CSV against the bundled snapshot. The remaining commands print records to the terminal.
+
+```sh
+python3 -I skills/seams/scripts/reproduce.py --cases cases/SEAMS_antibody_cases.csv --json
+python3 -I skills/seams/scripts/l20.py --demo
+python3 -I skills/seams/scripts/records.py enzyme-2
+python3 -I skills/seams/scripts/records.py DNA
+python3 -I skills/seams/scripts/records.py 8D28
+```
+
+For more options, including local archive checks, see [SKILL.md](skills/seams/SKILL.md).
 
 ## Data by figure
 
