@@ -8,12 +8,12 @@ OUT := results/reproduced
 help:
 	@echo "make fetch      download the 4 public files used for labels and baselines (pinned commit, sha256-checked)"
 	@echo "make labels     derive the ddG labels from SKEMPI and check their sha256"
-	@echo "make score      re-score the stored predictions (round 1, round 2, exploratory)"
+	@echo "make score      score archived L20 predictions (full study inputs required)"
 	@echo "make baselines  the comparison with Flex ddG / FoldX / StaB-ddG and its audits"
 	@echo "make ridge      optional agent-free information check (needs scikit-learn)"
-	@echo "make verify     compare everything reproduced with the outputs of the original runs"
+	@echo "make verify     compare reports against references with the same scope"
 	@echo "make selftest   rebuild 3 example complexes with the card builder and compare byte for byte"
-	@echo "make tasks      regenerate the 160 tester task files and compare them with the ones the testers read"
+	@echo "make tasks      regenerate the 40 L20 tester task files and compare them with the ones the testers read"
 	@echo "make reproduce  fetch + labels + score + baselines + verify"
 
 fetch:
@@ -43,8 +43,7 @@ baselines: | $(OUT)
 	@echo "wrote the baseline outputs to $(OUT)/"
 
 ridge: | $(OUT)
-	$(PY) scripts/analysis/ridge_observer_lines.py > $(OUT)/ridge_observer_lines_output.txt 2>&1
-	$(PY) scripts/analysis/ridge_lines_curve.py    > $(OUT)/ridge_lines_curve_output.txt 2>&1
+	$(PY) scripts/analysis/ridge_lines_curve.py    > $(OUT)/ridge_lines_curve_output.txt
 
 verify:
 	$(PY) scripts/verify.py

@@ -1,6 +1,12 @@
 # SEAMS
 
-[Codex skill](#codex-skill) · [Study overview](figures/README.md) · [Source index](figures/sources.csv) · [Antibody cases](cases/SEAMS_antibody_cases.csv)
+[SEAMS L20](#seams-l20) · [Codex skill](#codex-skill) · [Study overview](figures/README.md) · [Source index](figures/sources.csv) · [Antibody cases](cases/SEAMS_antibody_cases.csv)
+
+## SEAMS L20
+
+SEAMS represents a molecular interface as a compact chemical record. In the masked single-substitution benchmark, **L20** is the text supplied to the language model alongside the task instructions. It describes the interface, the local environment, the change in side-chain properties and the contacts with each partner. A mapping back to the reference coordinates supports auditing.
+
+**Figure 1B** reports an estimated mean of **748 tokens** per L20 record across **3,945 substitutions**, equivalent to **0.45%** of the token count for the interacting chains’ PDB ATOM records. This estimate covers the record alone. The [protocol](docs/PROTOCOL.md) explains how it is assembled and the [reproduction guide](docs/REPRODUCE.md) shows how to check an example.
 
 ## Codex skill
 
@@ -37,17 +43,17 @@ For more options, including local archive checks, see [SKILL.md](skills/seams/SK
 
 ## Data by figure
 
-These tables accompany [SEAMS, preprint v1](https://doi.org/10.64898/2026.12.07.772006). Figures 1, 3, 4 and 5 contain selected summary values checked against the manuscript. Figure 2 contains individual antibody cases. Counts in the summary files refer to reported statistics, so they should not be added to the number of cases.
+These tables report selected results from [SEAMS, preprint v1](https://doi.org/10.64898/2026.12.07.772006), with Figure 1B updated to match the revised L20 presentation. Figure 2 contains individual antibody cases. Counts in the summary files refer to reported statistics, so they should not be added to the number of cases.
 
 | Figure | Coverage | File |
 |---|---|---|
-| 1 | Masked example, record lengths and endpoint summary | [8 values](figures/figure_1.csv) |
+| 1 | Masked example, L20 length and share of coordinate tokens, and endpoint summary | [6 values](figures/figure_1.csv) |
 | 2 | All 551 antibody–antigen records with measured and L20 values | [CSV](cases/SEAMS_antibody_cases.csv) · [Excel](cases/SEAMS_antibody_cases.xlsx) |
 | 3 | Error, agreement and ordering across 34 cycles | [20 values](figures/figure_3.csv) |
 | 4 | Two-arm and three-arm results, effect classes and ordering | [28 values](figures/figure_4.csv) |
 | 5 | Query use, ranking, timing, recovery and simulation summaries | [54 values](figures/figure_5.csv) |
 
-[Reading the tables](figures/README.md) explains the denominators, precision and source of each value. The four summary files contain 70 values recalculated from archived records, 36 taken from source tables and four available only as reported means.
+[Reading the tables](figures/README.md) explains the denominators, precision and source of each value. The four summary files contain 70 values recalculated from archived records, 36 taken from source tables, one reported mean and one manuscript estimate. The last row type has no independent archive value.
 
 ## Figure 2 antibody data
 
@@ -55,13 +61,13 @@ Both files contain the same 551 antibody–antigen records from the original SEA
 
 The CSV and workbook include the study ID, collaborator ID, experimental value, L20 prediction, absolute error and group. All six fields are complete for every case.
 
-The [source code](src/) and [scripts](scripts/) are unchanged. The full input tables, self-test fixtures and run outputs are outside the scope of this checkout. The [study documentation](docs/DATA.md) describes the original study. Reproducing its full results requires additional files.
+The [source code](src/) and [scripts](scripts/) are included. The full input tables, self-test fixtures and run outputs are outside the scope of this checkout. The [study documentation](docs/DATA.md) describes the original study. Reproducing its full results requires additional files.
 
-## Original study documentation
+## L20 documentation
 
-* [docs/PROTOCOL.md](docs/PROTOCOL.md): design, masking, observers, testers, pre-registered rules, audits
+* [docs/PROTOCOL.md](docs/PROTOCOL.md): record construction, masking and evaluation
 * [docs/RESULTS.md](docs/RESULTS.md): selected results from the original study
-* [docs/REPRODUCE.md](docs/REPRODUCE.md): commands, expected output, what is and is not exactly reproducible
+* [docs/REPRODUCE.md](docs/REPRODUCE.md): offline checks and requirements for the full study
 * [docs/DATA.md](docs/DATA.md): files, sources, licences, what is deliberately not shipped
 * [docs/LIMITATIONS.md](docs/LIMITATIONS.md): read this before citing a number
 
