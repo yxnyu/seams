@@ -2,33 +2,33 @@
 
 ## Data in the current checkout
 
-The [CSV](../cases/SEAMS_antibody_cases.csv) and [Excel workbook](../cases/SEAMS_antibody_cases.xlsx) contain the same 551 unique antibody–antigen records. All 551 have an experimental ΔΔG and an L20 prediction. The study counts the 539 records classified only as `AB/AG` and the 12 records with a second classification once each.
+The [CSV](../cases/SEAMS_antibody_cases.csv) and [Excel workbook](../cases/SEAMS_antibody_cases.xlsx) contain the same 551 unique antibody–antigen records. All 551 have an experimental ΔΔG and a SEAMS-PPI prediction. The study counts the 539 records classified only as `AB/AG` and the 12 records with a second classification once each.
 
 | CSV field | Meaning |
 |---|---|
 | `S_id` | Study ID |
 | `panel_E_variant_id` | Corresponding collaborator ID |
 | `experimental_ddg_kcal_mol` | Experimental ΔΔG in kcal/mol |
-| `seams_l20_ddg_kcal_mol` | SEAMS L20 prediction in kcal/mol |
-| `l20_abs_error_kcal_mol` | Absolute difference between prediction and experiment in kcal/mol |
+| `seams_ppi_ddg_kcal_mol` | SEAMS-PPI prediction in kcal/mol |
+| `seams_ppi_abs_error_kcal_mol` | Absolute difference between prediction and experiment in kcal/mol |
 | `group` | Antibody–antigen group (`AB/AG`) |
 
 The workbook calculates each absolute error from unrounded values and displays four decimal places.
 
-The inventory below describes the original study archive. The source code is in this repository. The full input and output files are held separately. Historical results refer to the full study.
+The inventory below uses the current names for files in the original study archive. The readers also accept the original archive filenames. The source code is in this repository. The full input and output files are held separately. Historical results refer to the full study.
 
-## L20 files in the original study archive
+## SEAMS-PPI files in the original study archive
 
 | Path | Content | Labels inside? |
 |---|---|---|
 | `data/samples_3945.tsv` | the 3,945 variants: `sample_id`, `complex_id`, `pdb_id`, chain groups, chain, residue number, numbering, wild-type and mutant residue | no |
 | `data/alias_S_to_sample_id.tsv` | the opaque card key `S_id` (the only identifier a tester saw) ↔ the real `sample_id`. **Private mapping: never give it to a blind agent.** | no |
 | `data/clusters_60pct.tsv` | `S_id`, `sample_id`, 60 %-identity sequence cluster (MMseqs2) | no |
-| `data/cards/cards_L20.json.gz` | the final L20 records, `{S_id: text}`; `SHA256SUMS_uncompressed` has the hashes frozen before testing | no |
-| `data/predictions/L20.tsv` | `S_id`, `sample_id`, `pred_ddg`, `batch`: saved L20 predictions | no |
-| `data/derived/*.json.gz` | structured fields and the two annotation lists used with `data/cards/cards_base.json.gz` to reassemble L20 | no |
+| `data/cards/cards_seams_ppi.json.gz` | the final SEAMS-PPI records, `{S_id: text}`; `SHA256SUMS_uncompressed` has the hashes frozen before testing | no |
+| `data/predictions/seams_ppi.tsv` | `S_id`, `sample_id`, `pred_ddg`, `batch`: saved SEAMS-PPI predictions | no |
+| `data/derived/*.json.gz` | structured fields and the two annotation lists used with `data/cards/cards_base.json.gz` to reassemble SEAMS-PPI | no |
 | `data/observers/` | observer 1 and 2: prompt (observer 1), full output, the workspace each one was given (`ws1`, `ws2`), `SHA256SUMS` | no |
-| `data/expected/` | `labels.sha256`, `batches.json` (40 L20 batches), `task_files.sha256`, `lines_per_card.json` | no |
+| `data/expected/` | `labels.sha256`, `batches.json` (40 SEAMS-PPI batches), `task_files.sha256`, `lines_per_card.json` | no |
 | `data/ids_*.json` | includes the list of 3,945 study identifiers | no |
 | `src/ppi_iface/` | the project library, vendored **unmodified** (it computes the numbers on the base card and the SKEMPI row filter) | – |
 | `src/bcards/`, `src/observers/` | the card builder, and the two observer modules exactly as the observers wrote them | – |

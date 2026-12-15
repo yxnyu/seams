@@ -1,6 +1,6 @@
-# SEAMS L20 protocol
+# SEAMS-PPI protocol
 
-This page describes the L20 records used for masked single substitutions. It covers the L20 portion of the original study. The [reproduction guide](REPRODUCE.md) lists what can be checked with this repository.
+This page describes the SEAMS-PPI records used for masked single substitutions. The [reproduction guide](REPRODUCE.md) lists what can be checked with this repository.
 
 ## 1. Benchmark
 
@@ -12,7 +12,7 @@ This page describes the L20 records used for masked single substitutions. It cov
 
 ## 2. What the model reads
 
-For each masked study identifier (`S_id`), SEAMS produces a single plain-text L20 record. The name identifies the record format. Its length varies with the contacts and applicable annotations. The task instructions and the model’s numerical answer are separate from the record.
+For each masked study identifier (`S_id`), SEAMS produces a single plain-text SEAMS-PPI record. Its length varies with the contacts and applicable annotations. The task instructions and the model’s numerical answer are separate from the record.
 
 | Information in SEAMS | Where to find it |
 |---|---|
@@ -27,21 +27,23 @@ For each masked study identifier (`S_id`), SEAMS produces a single plain-text L2
 1. **Mask identifiers.** Assign the two partners the labels `M` and `U`, replace the complex identifier with an opaque code and use consistent residue numbers across the masked structure and the record. Keep the reverse mapping outside the model input.
 2. **Render the common SEAMS fields.** The [renderer](../src/bcards/render.py) writes the interface overview, site information, substitution and contact list in a fixed order.
 3. **Append the annotations.** Two observer agents designed complementary rules using the same eight masked structures. They had no experimental labels, class labels, original identifiers or prediction results. The [first module](../src/observers/observer1_extra_lines.py) describes local changes and contacts. The [second](../src/observers/observer2_extra_lines.py) adds environmental context and checks on the structure. The study ran these fixed modules for every case. Replaying a saved record requires no agent calls.
-4. **Check the record.** The offline [reader](../skills/seams/scripts/l20.py) assembles the saved body and the two ordered lists of annotations. It keeps the blank separator, spacing and final newline, encodes the result as UTF-8 and compares its SHA-256 digest with the stored value. The bundled example is `S00004` (also `E0826`).
+4. **Check the record.** The offline [reader](../skills/seams/scripts/seams_ppi.py) assembles the saved body and the two ordered lists of annotations. It keeps the blank separator, spacing and final newline, encodes the result as UTF-8 and compares its SHA-256 digest with the stored value. The bundled example is `S00004` (also `E0826`).
 
 The five rows above describe the information represented. The three stored text fragments describe the file layout. The private mapping stays outside the text.
 
 ## 4. Length and evaluation
 
-Across 3,945 substitutions the estimated average L20 length was **748 tokens** using the study’s character-count approximation (characters divided by four). The revised Figure 1B reports **0.45%** of the coordinate-token count for the two interacting chain groups. This excludes instructions. The single-example calculation in Supplementary Table R1.1 uses a tokenizer and also reports a complete prompt length. See the [figure notes](../figures/README.md) for provenance.
+Across 3,945 substitutions the estimated average SEAMS-PPI length was **748 tokens** using the study’s character-count approximation (characters divided by four). The revised Figure 1B reports **0.45%** of the coordinate-token count for the two interacting chain groups. This excludes instructions. The single-example calculation in Supplementary Table R1.1 uses a tokenizer and also reports a complete prompt length. See the [figure notes](../figures/README.md) for provenance.
 
-The study froze the records and task headers before evaluation. L20 was tested in 40 batches shuffled with `L20seed`. The tester (`claude-sonnet-5-5`) received only its assigned task. It returned one prediction per case, rounded to one decimal place. The submission wrapper checked the identifiers and numeric values. The tester effort setting was not recorded. The full transcripts and batch files are outside this checkout.
+Masking limits access to explicit identifiers. Recognizable sequences or geometry can still reveal complex identity. The audit script examines recorded tool calls and file paths.
 
-The antibody group in Figure 2B contains 539 single-class and 12 dual-class records, each counted once. The pooled Spearman correlation uses average ranks for ties. Subgroup analyses are exploratory. This L20 summary selects part of the original experiment and does not redefine its prespecified comparisons.
+The study froze the records and task headers before evaluation. SEAMS-PPI was tested in 40 batches shuffled with the original archived seed. The tester (`claude-sonnet-5-5`) received only its assigned task. It returned one prediction per case, rounded to one decimal place. The submission wrapper checked the identifiers and numeric values. The tester effort setting was not recorded. The full transcripts and batch files are outside this checkout.
+
+The antibody group in Figure 2B contains 539 single-class and 12 dual-class records, each counted once. The pooled Spearman correlation uses average ranks for ties. Subgroup analyses are exploratory. This SEAMS-PPI summary selects part of the original experiment and does not redefine its prespecified comparisons.
 
 ## 5. External comparisons
 
-The original study specified the following rules before comparing L20 with external predictions. The [comparison script](../scripts/baselines/compare_baselines.py) implements these rules.
+The original study specified the following rules before comparing SEAMS-PPI with external predictions. The [comparison script](../scripts/baselines/compare_baselines.py) implements these rules.
 
 * Key = PDB-complex string + cleaned mutation code; single substitutions only.
 * Every method is scored against **our** label. The baseline files use the opposite sign (their ddG = −RT ln(K_D,mut/K_D,wt)); their predictions are used as −`ddG_pred`.
