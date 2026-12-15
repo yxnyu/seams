@@ -1,10 +1,10 @@
-"""Write tester task files for one variant (B = base card only, D = base + observer lines).
+"""Write tester task files for one batch series.
 
 usage: python scripts/tester/make_tasks.py <variant> <cards.json[.gz]> <ids.json> <batch_size> <seed>
   cards.json : {S_id: full card text}   (already includes any extra lines)
   The run folder is $SEAMS_RUN_DIR (default: <repo>/runs/exp); it receives tasks/, preds/, expected.json and a copy of submit.py.
   ids.json   : list of S_ids to run
-Task header = the original C-arm header (same numeric hint, no guidance); D adds one neutral sentence.
+L20 uses the archived task header with the annotation notice.
 """
 import gzip, json, os, random, shutil, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ SEP = '-' * 60
 
 def header(variant, b, nb, n, name):
     extra = ''
-    if not variant.startswith('B'):          # B / B2: base card only; D, L5, L20: cards that end with program-computed lines
+    if not variant.startswith('B'):          # Include the annotation notice for L20
         extra = ('\nEach card ends with extra lines computed by a program from the 3D structure (some are model-based estimates, e.g. a mutant side chain placed on the fixed wild-type structure); each line names its quantity.\n')
     return (f"# ddG prediction task -- batch {b} of {nb} ({n} samples)\n\n"
             "Predict the change in binding free energy on mutation, ddG, in kcal/mol, for each\nprotein-protein interface mutation below.\n\n"

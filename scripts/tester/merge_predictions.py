@@ -1,7 +1,7 @@
 """Merge the per-batch prediction files written by submit.py into one table per arm (the format of data/predictions/*.tsv).
 
-usage: python scripts/tester/merge_predictions.py --preds-dir runs/exp/preds --prefix B --prefix B2 --out data/predictions/B.tsv
-  --prefix picks the files  pred__<prefix>_b*.tsv  (the arm B of the study is the union of the prefixes B and B2; L10 was run under the prefix D).
+usage: python scripts/tester/merge_predictions.py --preds-dir runs/exp/preds --prefix L20 --out data/predictions/L20.tsv
+  --prefix picks the files  pred__<prefix>_b*.tsv.
 """
 import argparse, csv, glob, sys
 from pathlib import Path

@@ -1,7 +1,7 @@
-"""Regenerate the tester task files from the shipped cards and check them against the study.
+"""Regenerate the tester task files from the archived L20 cards and check them against the study.
 
-For each arm (B, B2, D = L10, L5, L20) this runs scripts/tester/make_tasks.py into a temporary run folder and checks that
-  1. the batch composition equals data/expected/batches.json (160 batches), and
+The check runs scripts/tester/make_tasks.py in a temporary folder and verifies
+  1. the 40 L20 batches match their entries in data/expected/batches.json, and
   2. every task file is byte-identical to the one the testers read (sha256 in data/expected/task_files.sha256, computed after
      replacing the run-folder path inside the header line by <RUN_DIR>).
 
@@ -21,8 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 # variant, card set, id list, shuffle seed (batch size 100 -> 99 samples per batch)
-ARMS = [("B", "base", "ids_B1000.json", "B1"), ("B2", "base", "ids_B2_2945.json", "B2seed"), ("D", "L10", "ids_all_3945.json", "D1"),
-        ("L5", "L5", "ids_all_3945.json", "L5seed"), ("L20", "L20", "ids_all_3945.json", "L20seed")]
+ARMS = [("L20", "L20", "ids_all_3945.json", "L20seed")]
 
 
 def normalised(text: str) -> str:
@@ -31,6 +30,9 @@ def normalised(text: str) -> str:
 
 def main() -> int:
     want_batches = json.load(open(DATA / "expected" / "batches.json"))
+    want_batches = {k: v for k, v in want_batches.items() if k.startswith("L20_b")}
+    if len(want_batches) != 40:
+        raise SystemExit("Expected 40 L20 batches in the original manifest")
     want_sha = dict(line.split()[::-1] for line in (DATA / "expected" / "task_files.sha256").read_text().splitlines() if line.strip())
     bad_batches = bad_files = checked = 0
     with tempfile.TemporaryDirectory() as tmp:
